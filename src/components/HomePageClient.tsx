@@ -59,8 +59,9 @@ export function HomePageClient({
       {/* Golden Gateway V3: Clean Crossbar Opening */}
       <GoldenGatewayV3 isMotionDisabled={isMotionDisabled} />
 
-      {/* 3D Luxury Background Cosmos */}
-      {isMounted && (
+      {/* 3D Luxury Background Cosmos (desktop only: the fixed WebGL loop is too
+          expensive for phone GPUs and the mobile hero is fully DOM-rendered) */}
+      {isMounted && !isMobile && (
         <PortfolioCanvas
           isWebGLDisabled={isWebGLDisabled}
           isMotionDisabled={isMotionDisabled}

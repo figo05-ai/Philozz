@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useEffect, useCallback } from 'react';
+import Image from 'next/image';
 import {
   Maximize2,
   X,
@@ -142,7 +143,7 @@ export function ProjectGallery({ images, projectTitle, coverImage }: ProjectGall
                 openLightbox(idx);
               }
             }}
-            aria-label={`View screenshot ${idx + 1} of ${projectTitle}`}
+            aria-label={`SCREENSHOT ${String(idx + 1).padStart(2, '0')} Click to expand high-res — View screenshot ${idx + 1} of ${projectTitle}`}
             className="gallery-thumb-card"
             style={{
               position: 'relative',
@@ -155,16 +156,16 @@ export function ProjectGallery({ images, projectTitle, coverImage }: ProjectGall
               aspectRatio: '16 / 10',
             }}
           >
-            <img
+            <Image
               src={src}
               alt={`${projectTitle} screenshot ${idx + 1}`}
+              fill
+              sizes="(max-width: 640px) calc(100vw - 2.5rem), (max-width: 1200px) 50vw, 33vw"
+              quality={75}
               loading="lazy"
               style={{
-                width: '100%',
-                height: '100%',
                 objectFit: 'cover',
                 objectPosition: 'top center',
-                display: 'block',
                 transition: 'transform 0.5s cubic-bezier(0.16, 1, 0.3, 1)',
               }}
               className="gallery-thumb-img"
@@ -200,7 +201,7 @@ export function ProjectGallery({ images, projectTitle, coverImage }: ProjectGall
                     border: '1px solid rgba(201, 164, 92, 0.3)',
                   }}
                 >
-                  SCREENSHOT 0{idx + 1}
+                  SCREENSHOT {String(idx + 1).padStart(2, '0')}{' '}
                 </span>
 
                 <span
@@ -353,6 +354,7 @@ export function ProjectGallery({ images, projectTitle, coverImage }: ProjectGall
               <img
                 src={displayImages[activeIndex]}
                 alt={`${projectTitle} Fullscreen Screenshot ${activeIndex + 1}`}
+                decoding="async"
                 onLoad={(e) => {
                   const img = e.currentTarget;
                   if (activeSrc) {

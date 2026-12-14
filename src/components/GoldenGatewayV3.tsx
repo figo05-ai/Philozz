@@ -380,7 +380,7 @@ export function GoldenGatewayV3({ isMotionDisabled = false }: GoldenGatewayV3Pro
         ref={skipButtonRef}
         onClick={handleSkip}
         type="button"
-        aria-label="Skip intro animation"
+        aria-label="Skip [ESC] — skip intro animation"
         style={{
           position: 'absolute',
           top: '1.5rem',

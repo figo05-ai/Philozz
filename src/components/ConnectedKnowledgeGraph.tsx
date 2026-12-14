@@ -215,7 +215,7 @@ export function ConnectedKnowledgeGraph({ technologies }: ConnectedKnowledgeGrap
                     onMouseLeave={() => setHoveredNodeId(null)}
                     tabIndex={0}
                     role="button"
-                    aria-label={`Select ${node.name} architecture node`}
+                    aria-label={`Select ${node.name} ${node.category} architecture node`}
                     onKeyDown={(e) => {
                       if (e.key === 'Enter' || e.key === ' ') {
                         e.preventDefault();
@@ -268,6 +268,7 @@ export function ConnectedKnowledgeGraph({ technologies }: ConnectedKnowledgeGrap
                     >
                       {node.name}
                     </text>
+                    {' '}
 
                     <text
                       textAnchor="middle"

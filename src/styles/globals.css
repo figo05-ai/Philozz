@@ -26,10 +26,10 @@
   --color-text-muted: #808092;
 
   /* Typography Fonts (Self-hosted via next/font/google with fallback stack) */
-  --font-serif: var(--font-serif), 'Playfair Display', Georgia, 'Times New Roman', serif;
-  --font-sans: var(--font-sans), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
-  --font-mono: var(--font-mono), 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
-  --font-script: var(--font-script), 'Caveat', 'Playfair Display', cursive, italic;
+  --font-serif: var(--font-playfair), 'Playfair Display', Georgia, 'Times New Roman', serif;
+  --font-sans: var(--font-jakarta), 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+  --font-mono: var(--font-jetbrains), 'JetBrains Mono', 'Fira Code', 'Courier New', monospace;
+  --font-script: var(--font-caveat), 'Caveat', 'Playfair Display', cursive, italic;
 
   /* Sizing and Transitions */
   --nav-height: 76px;
@@ -711,7 +711,7 @@ body {
   right: clamp(1.5rem, 3.2vw, 4.5rem);
   display: flex;
   align-items: flex-start;
-  gap: clamp(1.1rem, 1.5vw, 1.75rem);
+  gap: clamp(2.5rem, 4vw, 5rem);
   z-index: 5;
   pointer-events: none;
   user-select: none;
@@ -727,7 +727,7 @@ body {
   font-weight: 600;
   color: #D8B36E;
   line-height: 1.08;
-  transform: rotate(-26deg);
+  transform: rotate(-20deg);
   transform-origin: top right;
   text-shadow: 0 0 16px rgba(216, 179, 110, 0.45), 0 2px 4px rgba(0, 0, 0, 0.95);
   letter-spacing: 0.02em;
@@ -3269,6 +3269,20 @@ body {
   }
   .nav-mobile-toggle {
     display: inline-flex;
+  }
+
+  /* Hiding the blurred fixed header removes a costly per-frame backdrop
+     repaint on phone GPUs; the opaque background keeps the same look. */
+  .nav-header {
+    background: rgba(10, 10, 13, 0.96);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+  }
+
+  .mobile-menu-overlay {
+    background: rgba(10, 10, 13, 0.99);
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 
   /* Cinematic Multi-Layer Hero Mobile Rebalance */

@@ -6,28 +6,28 @@ const playfair = Playfair_Display({
   subsets: ['latin'],
   weight: ['600', '700', '800', '900'],
   style: ['normal', 'italic'],
-  variable: '--font-serif',
+  variable: '--font-playfair',
   display: 'swap',
 });
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
   weight: ['300', '400', '500', '600', '700', '800'],
-  variable: '--font-sans',
+  variable: '--font-jakarta',
   display: 'swap',
 });
 
 const jetbrainsMono = JetBrains_Mono({
   subsets: ['latin'],
   weight: ['400', '500', '600'],
-  variable: '--font-mono',
+  variable: '--font-jetbrains',
   display: 'swap',
 });
 
 const caveat = Caveat({
   subsets: ['latin'],
   weight: ['600', '700'],
-  variable: '--font-script',
+  variable: '--font-caveat',
   display: 'swap',
 });
 

@@ -1,6 +1,7 @@
 'use client';
 
 import React, { useState, useMemo, useCallback, useTransition } from 'react';
+import Image from 'next/image';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import {
@@ -297,6 +298,7 @@ export function ProjectsArchiveView({ initialProjects, initialCategories }: Proj
                     shortSummary: project.summary,
                     primaryTechs: project.technologies.slice(0, 3),
                   };
+                  const coverSrc = project.coverImageUrl || project.thumbnailUrl;
 
                   return (
                     <article
@@ -306,13 +308,16 @@ export function ProjectsArchiveView({ initialProjects, initialCategories }: Proj
                     >
                       {/* Visual Preview Header (Cover Image or Compact Architectural Diagram) */}
                       <div className="gallery-card-visual">
-                        {project.coverImageUrl || project.thumbnailUrl ? (
+                        {coverSrc ? (
                           <div className="gallery-card-cover-wrap">
-                            <img
-                              src={project.coverImageUrl || project.thumbnailUrl}
+                            <Image
+                              src={coverSrc}
                               alt={`${project.title} Cover`}
-                              className="gallery-card-cover-img"
+                              fill
+                              sizes="(max-width: 767px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                              quality={85}
                               loading="lazy"
+                              className="gallery-card-cover-img"
                             />
                             <div className="gallery-card-cover-badge">
                               <span style={{ width: '6px', height: '6px', borderRadius: '50%', backgroundColor: (project.productionUrl || project.demoUrl) ? '#55E58C' : 'var(--color-gold)' }} />

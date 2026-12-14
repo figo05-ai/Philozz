@@ -466,10 +466,11 @@ export function EngineeringAtlasView({
               {/* Discipline Filter Pills */}
               <div className="atlas-filters-group">
                 <div className="atlas-filter-label">Filter By Engineering Discipline:</div>
-                <div className="atlas-filter-pills-row" role="tablist" aria-label="Discipline Filters">
+                <div className="atlas-filter-pills-row" role="group" aria-label="Discipline Filters">
                   <button
                     type="button"
                     onClick={() => handleDisciplineFilter('all')}
+                    aria-pressed={selectedDiscipline === 'all'}
                     className={`atlas-filter-btn ${selectedDiscipline === 'all' ? 'active' : ''}`}
                   >
                     All Disciplines ({technologies.length})
@@ -481,6 +482,7 @@ export function EngineeringAtlasView({
                         key={d.id}
                         type="button"
                         onClick={() => handleDisciplineFilter(d.id)}
+                        aria-pressed={selectedDiscipline === d.id}
                         className={`atlas-filter-btn ${selectedDiscipline === d.id ? 'active' : ''}`}
                       >
                         {d.name} {count > 0 ? `(${count})` : ''}
@@ -493,10 +495,11 @@ export function EngineeringAtlasView({
               {/* Status Filter Pills */}
               <div className="atlas-filters-group">
                 <div className="atlas-filter-label">Filter By Usage Relationship:</div>
-                <div className="atlas-filter-pills-row" role="tablist" aria-label="Status Filters">
+                <div className="atlas-filter-pills-row" role="group" aria-label="Status Filters">
                   <button
                     type="button"
                     onClick={() => handleStatusFilter('all')}
+                    aria-pressed={selectedStatus === 'all'}
                     className={`atlas-filter-btn ${selectedStatus === 'all' ? 'active' : ''}`}
                   >
                     All Statuses
@@ -504,6 +507,7 @@ export function EngineeringAtlasView({
                   <button
                     type="button"
                     onClick={() => handleStatusFilter('actively_using')}
+                    aria-pressed={selectedStatus === 'actively_using'}
                     className={`atlas-filter-btn ${selectedStatus === 'actively_using' ? 'active' : ''}`}
                   >
                     Actively Using
@@ -511,6 +515,7 @@ export function EngineeringAtlasView({
                   <button
                     type="button"
                     onClick={() => handleStatusFilter('learning')}
+                    aria-pressed={selectedStatus === 'learning'}
                     className={`atlas-filter-btn ${selectedStatus === 'learning' ? 'active' : ''}`}
                   >
                     Learning & Deepening
@@ -518,6 +523,7 @@ export function EngineeringAtlasView({
                   <button
                     type="button"
                     onClick={() => handleStatusFilter('exploring')}
+                    aria-pressed={selectedStatus === 'exploring'}
                     className={`atlas-filter-btn ${selectedStatus === 'exploring' ? 'active' : ''}`}
                   >
                     Exploring
