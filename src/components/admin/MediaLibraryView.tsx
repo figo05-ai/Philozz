@@ -59,6 +59,8 @@ import {
   ReplaceAssetTarget,
 } from '@/app/admin/media/actions';
 import { STORAGE_PROVIDER_COMPARISON } from '@/cms/media/mediaStorageProvider';
+import { MediaLibraryStats } from './media/MediaLibraryStats';
+import { MediaAssetTableRow } from './media/MediaAssetTableRow';
 
 export interface MediaLibraryViewProps {
   initialAssets: MediaAssetEntity[];
@@ -862,48 +864,12 @@ export function MediaLibraryView({
         </div>
       </div>
 
-      {/* Media Stats Grid */}
-      <div
-        className="admin-stat-grid"
-        style={{
-          display: 'grid',
-          gridTemplateColumns: 'repeat(auto-fit, minmax(200px, 1fr))',
-          gap: '1rem',
-          marginBottom: '1.5rem',
-        }}
-      >
-        <div className="admin-stat-card">
-          <div className="admin-stat-label">Total Managed Assets</div>
-          <div className="admin-stat-value" style={{ color: 'var(--color-gold-light, #E4C88A)' }}>
-            {stats.count}
-          </div>
-          <div className="admin-stat-sub">{stats.totalMb} MB total volume</div>
-        </div>
-
-        <div className="admin-stat-card">
-          <div className="admin-stat-label">Actively Referenced</div>
-          <div className="admin-stat-value" style={{ color: '#34D399' }}>
-            {stats.inUseCount}
-          </div>
-          <div className="admin-stat-sub">Guarded against deletion</div>
-        </div>
-
-        <div className="admin-stat-card">
-          <div className="admin-stat-label">Unreferenced Assets</div>
-          <div className="admin-stat-value" style={{ color: 'var(--color-ivory, #F6F3EC)' }}>
-            {stats.unusedCount}
-          </div>
-          <div className="admin-stat-sub">Safe for clean-up</div>
-        </div>
-
-        <div className="admin-stat-card">
-          <div className="admin-stat-label">Security & Integrity</div>
-          <div className="admin-stat-value" style={{ fontSize: '1.1rem', color: '#60A5FA' }}>
-            Server-Signed
-          </div>
-          <div className="admin-stat-sub">MIME, SVG & Origin Enforced</div>
-        </div>
-      </div>
+      <MediaLibraryStats
+        count={stats.count}
+        totalMb={stats.totalMb}
+        inUseCount={stats.inUseCount}
+        unusedCount={stats.unusedCount}
+      />
 
       {/* Main Workspace Layout: Controls + Grid/Table + Inspector Panel */}
       <div
@@ -1243,121 +1209,15 @@ export function MediaLibraryView({
                       </td>
                     </tr>
                   ) : (
-                    filteredAssets.map((asset) => {
-                      const isSelected = selectedAssetId === asset.id;
-                      const usage = usageMap[asset.id];
-                      const isImage = asset.mimeType.startsWith('image/');
-
-                      return (
-                        <tr
-                          key={asset.id}
-                          onClick={() => handleSelectAsset(asset)}
-                          style={{
-                            cursor: 'pointer',
-                            backgroundColor: isSelected ? 'rgba(201, 164, 92, 0.08)' : undefined,
-                          }}
-                        >
-                          <td>
-                            <div
-                              style={{
-                                width: '40px',
-                                height: '40px',
-                                position: 'relative',
-                                borderRadius: '4px',
-                                overflow: 'hidden',
-                                backgroundColor: '#0a0a0d',
-                              }}
-                            >
-                              {isImage ? (
-                                <Image
-                                  src={asset.url}
-                                  alt={asset.altText || asset.filename}
-                                  fill
-                                  sizes="50px"
-                                  style={{ objectFit: 'cover' }}
-                                  unoptimized={asset.mimeType === 'image/svg+xml'}
-                                />
-                              ) : (
-                                <FileText size={24} style={{ color: 'var(--color-gold, #C9A45C)' }} />
-                              )}
-                            </div>
-                          </td>
-                          <td>
-                            <div style={{ fontWeight: 600, color: 'var(--color-ivory, #F6F3EC)', fontSize: '0.84rem' }}>
-                              {asset.originalName}
-                            </div>
-                            <div style={{ fontSize: '0.72rem', color: 'var(--color-text-dim, #9A9AA8)' }}>
-                              {asset.altText || 'No alt text'}
-                            </div>
-                          </td>
-                          <td>
-                            <span className="admin-slug-pill">{asset.folder}</span>
-                          </td>
-                          <td>
-                            <div style={{ fontSize: '0.74rem', color: 'var(--color-text-dim, #9A9AA8)' }}>
-                              <div>{asset.mimeType}</div>
-                              {asset.dimensions ? (
-                                <div style={{ fontFamily: 'monospace', color: 'var(--color-gold-light, #E4C88A)' }}>
-                                  {asset.dimensions.width} × {asset.dimensions.height}
-                                </div>
-                              ) : asset.mimeType === 'application/pdf' ? (
-                                <div style={{ color: 'var(--color-gold, #C9A45C)', fontWeight: 600 }}>
-                                  PDF Document
-                                </div>
-                              ) : null}
-                            </div>
-                          </td>
-                          <td>
-                            <span style={{ fontSize: '0.76rem', fontFamily: 'monospace' }}>
-                              {(asset.sizeBytes / 1024).toFixed(1)} KB
-                            </span>
-                          </td>
-                          <td>
-                            {usage?.isInUse ? (
-                              <span
-                                style={{
-                                  fontSize: '0.72rem',
-                                  padding: '0.2rem 0.5rem',
-                                  borderRadius: '4px',
-                                  backgroundColor: 'rgba(52, 211, 153, 0.15)',
-                                  color: '#34D399',
-                                  fontWeight: 600,
-                                }}
-                              >
-                                {usage.references.length} reference{usage.references.length === 1 ? '' : 's'}
-                              </span>
-                            ) : (
-                              <span
-                                style={{
-                                  fontSize: '0.72rem',
-                                  padding: '0.2rem 0.5rem',
-                                  borderRadius: '4px',
-                                  backgroundColor: 'rgba(255, 255, 255, 0.05)',
-                                  color: 'var(--color-text-dim, #9A9AA8)',
-                                }}
-                              >
-                                Unused
-                              </span>
-                            )}
-                          </td>
-                          <td>
-                            <span
-                              style={{
-                                fontSize: '0.7rem',
-                                padding: '0.15rem 0.45rem',
-                                borderRadius: '3px',
-                                backgroundColor: 'rgba(201, 164, 92, 0.1)',
-                                color: 'var(--color-gold, #C9A45C)',
-                                textTransform: 'uppercase',
-                                fontWeight: 600,
-                              }}
-                            >
-                              {asset.provider}
-                            </span>
-                          </td>
-                        </tr>
-                      );
-                    })
+                    filteredAssets.map((asset) => (
+                      <MediaAssetTableRow
+                        key={asset.id}
+                        asset={asset}
+                        usage={usageMap[asset.id]}
+                        isSelected={selectedAssetId === asset.id}
+                        onSelect={() => handleSelectAsset(asset)}
+                      />
+                    ))
                   )}
                 </tbody>
               </table>
