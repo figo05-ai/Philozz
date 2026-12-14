@@ -55,7 +55,7 @@ export function HeroScene({ config, brand, aboutConfig }: HeroSceneProps = {}) {
     config?.signatureCredentials && config.signatureCredentials.length > 0
       ? config.signatureCredentials
       : ['CLEAN CODE', 'SCALABLE SYSTEMS', 'REAL IMPACT'];
-  const heroImageUrl = config?.heroImageUrl || '/images/philozz-cinematic-hero.png';
+  const heroImageUrl = config?.heroImageUrl || '/images/philozz-cinematic-hero.webp';
   const brandName = brand?.name || BRAND_INFO.name;
   const experienceYears = config?.experienceYears || brand?.experienceYears || BRAND_INFO.experienceYears;
   const projectsCount = config?.projectsCount || brand?.projectsCount || BRAND_INFO.projectsCount;

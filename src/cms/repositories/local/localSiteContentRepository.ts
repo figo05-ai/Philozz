@@ -100,7 +100,7 @@ export class LocalSiteContentRepository implements ISiteContentRepository {
         secondaryCtaHref: '#contact',
         signatureWords: ['Code', 'Build', 'Improve', 'Repeat'],
         signatureCredentials: ['CLEAN CODE', 'SCALABLE SYSTEMS', 'REAL IMPACT'],
-        heroImageUrl: '/images/philozz-cinematic-hero.png',
+        heroImageUrl: '/images/philozz-cinematic-hero.webp',
       },
       about: {
         sectionTag: 'ABOUT ME',

@@ -516,7 +516,7 @@ export function SectionsStudioView({
               label="Hero Background Image URL"
               value={config.hero.heroImageUrl}
               onChange={(val) => updateHero('heroImageUrl', val)}
-              placeholder="/images/philozz-cinematic-hero.png"
+              placeholder="/images/philozz-cinematic-hero.webp"
               folder="brand"
             />
           </div>

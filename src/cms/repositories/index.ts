@@ -111,18 +111,15 @@ export function createRepositories(source?: RepositoryDataSource): CMSRepositori
     };
   }
 
-  const isCloudMedia = process.env.MEDIA_STORAGE_PROVIDER?.toLowerCase().trim() === 'imagekit';
-  const hasFirebase = Boolean(
-    process.env.FIRESTORE_EMULATOR_HOST ||
-      (process.env.FIREBASE_PROJECT_ID && process.env.FIREBASE_PRIVATE_KEY)
-  );
-
   return {
     projects: new LocalProjectRepository(),
     articles: new LocalArticleRepository(),
     siteContent: new LocalSiteContentRepository(),
-    media: isCloudMedia && hasFirebase ? new FirestoreMediaRepository() : new LocalMediaRepository(),
-    auditLogs: isCloudMedia && hasFirebase ? new FirestoreAuditLogRepository() : new LocalAuditLogRepository(),
+    // Media/audit rows follow the same source as the rest of the CMS. Cloud
+    // uploads still go to ImageKit, but the asset index stays local while the
+    // content source is local.
+    media: new LocalMediaRepository(),
+    auditLogs: new LocalAuditLogRepository(),
   };
 }
 
