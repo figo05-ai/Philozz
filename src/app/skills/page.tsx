@@ -1,14 +1,21 @@
 import type { Metadata } from 'next';
 import React, { Suspense } from 'react';
 import { EngineeringAtlasView } from '@/components/EngineeringAtlasView';
-import { siteContentRepository, projectRepository, articleRepository } from '@/cms/repositories';
+import {
+  getCachedBrandInfo,
+  getCachedExpertiseAreas,
+  getCachedPublishedArticles,
+  getCachedPublishedProjects,
+  getCachedSeoConfig,
+  getCachedTechnologies,
+} from '@/cms/cache/requestCache';
 import { SITE_CONFIG, getBreadcrumbJsonLd } from '@/lib/seoData';
 import { NOTES } from '@/data/portfolioData';
 import { NoteItem } from '@/types';
 import { ArticleEntity } from '@/cms/models/article';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const seoConfig = await siteContentRepository.getSeoConfig();
+  const seoConfig = await getCachedSeoConfig();
 
   const title = 'Engineering Atlas — Knowledge Architecture';
   const description =
@@ -68,16 +75,16 @@ function AtlasLoadingFallback() {
 export default async function SkillsAtlasPage() {
   // Fetch authoritative CMS data strictly in parallel
   const [technologies, disciplines, publishedProjects, brand] = await Promise.all([
-    siteContentRepository.getTechnologies(),
-    siteContentRepository.getExpertiseAreas(),
-    projectRepository.getAll({ status: 'published' }),
-    siteContentRepository.getBrandInfo(),
+    getCachedTechnologies(),
+    getCachedExpertiseAreas(),
+    getCachedPublishedProjects(),
+    getCachedBrandInfo(),
   ]);
 
   // Published articles / notes for connected learning
   let articles: NoteItem[] = [];
   try {
-    const publishedArticles = await articleRepository.getAll({ status: 'published' });
+    const publishedArticles = await getCachedPublishedArticles();
     articles = publishedArticles.map((a: ArticleEntity) => ({
       slug: a.slug,
       title: a.title,

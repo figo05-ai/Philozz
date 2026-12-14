@@ -35,7 +35,7 @@ const caveat = Caveat({
 });
 
 import { getPersonAndWebSiteJsonLd, SITE_CONFIG } from '@/lib/seoData';
-import { siteContentRepository } from '@/cms/repositories';
+import { getCachedBrandInfo, getCachedSeoConfig } from '@/cms/cache/requestCache';
 
 export const viewport: Viewport = {
   width: 'device-width',
@@ -45,8 +45,8 @@ export const viewport: Viewport = {
 
 export async function generateMetadata(): Promise<Metadata> {
   const [seoConfig, brandInfo] = await Promise.all([
-    siteContentRepository.getSeoConfig(),
-    siteContentRepository.getBrandInfo(),
+    getCachedSeoConfig(),
+    getCachedBrandInfo(),
   ]);
 
   const siteTitle = seoConfig.siteTitle || `${brandInfo.name || SITE_CONFIG.name} // ${brandInfo.role || SITE_CONFIG.role}`;
@@ -138,8 +138,8 @@ export default async function RootLayout({
   children: React.ReactNode;
 }) {
   const [seoConfig, brandInfo] = await Promise.all([
-    siteContentRepository.getSeoConfig(),
-    siteContentRepository.getBrandInfo(),
+    getCachedSeoConfig(),
+    getCachedBrandInfo(),
   ]);
 
   const jsonLd = getPersonAndWebSiteJsonLd(brandInfo, seoConfig);
@@ -167,11 +167,12 @@ export default async function RootLayout({
                   var off = params.get('gateway') === 'off' || params.get('gateway') === 'false';
                   var motionOff = params.get('motion') === 'off' || params.get('motion') === 'false';
                   var reduced = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+                  var isMobile = window.matchMedia && window.matchMedia('(max-width: 960px)').matches;
                   var seen = false;
                   try {
                     seen = sessionStorage.getItem('philozz_golden_gateway_v3_seen') === 'true';
                   } catch (e) {}
-                  if ((seen || off || motionOff || reduced) && !force) {
+                  if ((seen || off || motionOff || reduced || isMobile) && !force) {
                     document.documentElement.classList.add('gateway-dismissed');
                   } else {
                     document.documentElement.classList.add('gateway-active');

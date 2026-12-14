@@ -1,6 +1,7 @@
 'use client';
 
 import React from 'react';
+import dynamic from 'next/dynamic';
 import Link from 'next/link';
 import {
   Layers,
@@ -17,7 +18,13 @@ import {
   TechOrbitEcosystem,
   resolveOrbitItems,
 } from '@/components/TechOrbitEcosystem';
-import { AboutToSkillsTransition } from '@/components/AboutToSkillsTransition';
+const AboutToSkillsTransition = dynamic(
+  () =>
+    import('@/components/AboutToSkillsTransition').then(
+      (mod) => mod.AboutToSkillsTransition
+    ),
+  { ssr: false, loading: () => null }
+);
 import {
   TechnologyEntity,
   OrbitSlotsTuple,

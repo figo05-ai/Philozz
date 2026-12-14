@@ -1,11 +1,20 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { siteContentRepository, projectRepository, articleRepository } from '@/cms/repositories';
+import {
+  getCachedBrandInfo,
+  getCachedExpertiseAreas,
+  getCachedHomepageConfig,
+  getCachedOrbitSlots,
+  getCachedPublishedArticles,
+  getCachedPublishedProjects,
+  getCachedSeoConfig,
+  getCachedTechnologies,
+} from '@/cms/cache/requestCache';
 import { SITE_CONFIG } from '@/lib/seoData';
 import { HomePageClient } from '@/components/HomePageClient';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const seoConfig = await siteContentRepository.getSeoConfig();
+  const seoConfig = await getCachedSeoConfig();
   const hp = seoConfig.homepage;
 
   const title = hp?.title || seoConfig.siteTitle;
@@ -50,13 +59,13 @@ export default async function HomePage() {
     publishedProjects,
     publishedArticles,
   ] = await Promise.all([
-    siteContentRepository.getHomepageConfig(),
-    siteContentRepository.getBrandInfo(),
-    siteContentRepository.getTechnologies(),
-    siteContentRepository.getOrbitSlots(),
-    siteContentRepository.getExpertiseAreas(),
-    projectRepository.getAll({ status: 'published' }),
-    articleRepository.getAll({ status: 'published' }),
+    getCachedHomepageConfig(),
+    getCachedBrandInfo(),
+    getCachedTechnologies(),
+    getCachedOrbitSlots(),
+    getCachedExpertiseAreas(),
+    getCachedPublishedProjects(),
+    getCachedPublishedArticles(),
   ]);
 
   // Featured homepage projects: prefer explicitly marked featured projects sorted by featuredOrder,

@@ -3,10 +3,11 @@ import React, { Suspense } from 'react';
 import { BlogArchiveView } from '@/components/BlogArchiveView';
 import { getBreadcrumbJsonLd, SITE_CONFIG } from '@/lib/seoData';
 
-import { siteContentRepository, articleRepository } from '@/cms/repositories';
+import { articleRepository } from '@/cms/repositories';
+import { getCachedSeoConfig } from '@/cms/cache/requestCache';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const seoConfig = await siteContentRepository.getSeoConfig();
+  const seoConfig = await getCachedSeoConfig();
   const blog = seoConfig.blogArchive;
 
   const title = blog?.title || 'Engineering Journal & Technical Notes';

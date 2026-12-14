@@ -1,12 +1,19 @@
 'use client';
 
 import React from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 import { ArrowUpRight, BookOpen, Clock, Calendar, Sparkles } from 'lucide-react';
 import { NOTES, BRAND_INFO, PHOTO_ASSETS } from '@/data/portfolioData';
 import { ArticleEntity } from '@/cms/models/article';
-import { ProjectsToBlogTransition } from '@/components/ProjectsToBlogTransition';
+const ProjectsToBlogTransition = dynamic(
+  () =>
+    import('@/components/ProjectsToBlogTransition').then(
+      (mod) => mod.ProjectsToBlogTransition
+    ),
+  { ssr: false, loading: () => null }
+);
 import {
   ApiArchitectureVisual,
   WorkflowVisual,

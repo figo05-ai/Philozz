@@ -1,10 +1,17 @@
 'use client';
 
 import React from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import { Mail, ArrowUp, Download, MapPin, Globe } from 'lucide-react';
 import { BRAND_INFO, PHOTO_ASSETS } from '@/data/portfolioData';
-import { BlogToContactTransition } from '@/components/BlogToContactTransition';
+const BlogToContactTransition = dynamic(
+  () =>
+    import('@/components/BlogToContactTransition').then(
+      (mod) => mod.BlogToContactTransition
+    ),
+  { ssr: false, loading: () => null }
+);
 import { ContactSectionConfig, BrandInfoEntity } from '@/cms/models/site';
 
 function GithubIcon({ size = 16 }: { size?: number }) {

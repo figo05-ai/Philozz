@@ -1,3 +1,4 @@
+import { cache } from 'react';
 import { BRAND_INFO } from '@/data/portfolioData';
 import { ProjectItem, NoteItem } from '@/types';
 import { ProjectEntity } from '@/cms/models/project';
@@ -33,33 +34,33 @@ export async function getDynamicSeoConfig(options?: { preview?: boolean }): Prom
  * Data abstraction layer for SEO metadata, dynamic routes, and sitemap generation.
  * Wired directly through the CMS repository layer.
  */
-export async function getPublishedProjects(): Promise<ProjectEntity[]> {
+export const getPublishedProjects = cache(async (): Promise<ProjectEntity[]> => {
   return projectRepository.getAll({ status: 'published' });
-}
+});
 
-export async function getProjectBySlug(slug: string): Promise<ProjectEntity | undefined> {
+export const getProjectBySlug = cache(async (slug: string): Promise<ProjectEntity | undefined> => {
   const project = await projectRepository.getBySlug(slug);
   if (!project || project.status !== 'published' || project.isDeleted) {
     return undefined;
   }
   return project;
-}
+});
 
 /**
  * Data abstraction layer for published notes/articles.
  * Wired directly through the CMS repository layer.
  */
-export async function getPublishedNotes(): Promise<ArticleEntity[]> {
+export const getPublishedNotes = cache(async (): Promise<ArticleEntity[]> => {
   return articleRepository.getAll({ status: 'published' });
-}
+});
 
-export async function getNoteBySlug(slug: string): Promise<ArticleEntity | undefined> {
+export const getNoteBySlug = cache(async (slug: string): Promise<ArticleEntity | undefined> => {
   const note = await articleRepository.getBySlug(slug);
   if (!note || note.status !== 'published' || note.isDeleted) {
     return undefined;
   }
   return note;
-}
+});
 
 /**
  * Safely parse date strings from note metadata into ISO 8601 strings.

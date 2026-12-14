@@ -3,10 +3,11 @@ import React, { Suspense } from 'react';
 import { ProjectsArchiveView } from '@/components/ProjectsArchiveView';
 import { getBreadcrumbJsonLd, SITE_CONFIG } from '@/lib/seoData';
 
-import { siteContentRepository, projectRepository } from '@/cms/repositories';
+import { projectRepository } from '@/cms/repositories';
+import { getCachedSeoConfig } from '@/cms/cache/requestCache';
 
 export async function generateMetadata(): Promise<Metadata> {
-  const seoConfig = await siteContentRepository.getSeoConfig();
+  const seoConfig = await getCachedSeoConfig();
   const proj = seoConfig.projectsArchive;
 
   const title = proj?.title || 'Selected Engineering Projects';

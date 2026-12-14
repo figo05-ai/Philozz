@@ -26,6 +26,7 @@ function getInitialGatewayVisibility(): boolean {
   const motionOff = params.get('motion') === 'off' || params.get('motion') === 'false';
   if (off || motionOff) return false;
   if (force) return true;
+  if (window.innerWidth <= 960) return false;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return false;
   try {
     return sessionStorage.getItem(STORAGE_KEY) !== 'true';
@@ -501,8 +502,7 @@ export function GoldenGatewayV3({ isMotionDisabled = false }: GoldenGatewayV3Pro
             ref={videoRef}
             playsInline
             muted
-            autoPlay
-            preload="auto"
+            preload="none"
             style={{
               width: '100%',
               height: '100%',

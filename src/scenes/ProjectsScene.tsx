@@ -1,4 +1,7 @@
+'use client';
+
 import React, { useRef } from 'react';
+import dynamic from 'next/dynamic';
 import Image from 'next/image';
 import Link from 'next/link';
 import {
@@ -9,7 +12,14 @@ import {
 import { PROJECTS, COMPACT_PROJECT_META } from '@/data/portfolioData';
 import { ProjectEntity } from '@/cms/models/project';
 import { ProjectSchematicVisual } from '@/components/ProjectSchematicVisual';
-import { SkillsToProjectsTransition } from '@/components/SkillsToProjectsTransition';
+
+const SkillsToProjectsTransition = dynamic(
+  () =>
+    import('@/components/SkillsToProjectsTransition').then(
+      (mod) => mod.SkillsToProjectsTransition
+    ),
+  { ssr: false, loading: () => null }
+);
 
 export interface ProjectsSceneProps {
   featuredProjects?: ProjectEntity[];
