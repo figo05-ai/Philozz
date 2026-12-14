@@ -5,18 +5,12 @@ import Link from 'next/link';
 import {
   Orbit,
   Plus,
-  Trash2,
-  Edit3,
-  Archive,
-  RefreshCw,
   Save,
   Send,
   RotateCcw,
   Eye,
   AlertCircle,
   CheckCircle2,
-  ChevronUp,
-  ChevronDown,
   Sparkles,
   Shield,
 } from 'lucide-react';
@@ -31,6 +25,7 @@ import {
 } from '@/cms/models/technology';
 import { getTechLogo } from '@/components/TechLogos';
 import { OrbitSlotCard } from './OrbitSlotCard';
+import { TechnologyRow } from './TechnologyRow';
 import {
   saveTechnologyAction,
   archiveTechnologyAction,
@@ -840,225 +835,21 @@ export function SkillsStudioPanel({
             </div>
           ) : (
             filteredTechs.map((tech, idx) => {
-              const LogoComp = tech.logoKey ? getTechLogo(tech.logoKey) : null;
               const slotIdx = getAssignedSlotIndex(tech.id);
-              const isOccupyingOrbit = slotIdx !== null;
-
               return (
-                <div
+                <TechnologyRow
                   key={tech.id}
-                  style={{
-                    padding: '0.85rem 1rem',
-                    borderRadius: '6px',
-                    backgroundColor: 'rgba(255, 255, 255, 0.02)',
-                    border: '1px solid rgba(255, 255, 255, 0.06)',
-                    display: 'flex',
-                    flexWrap: 'wrap',
-                    alignItems: 'center',
-                    justifyContent: 'space-between',
-                    gap: '0.85rem',
-                  }}
-                >
-                  {/* Left: Logo, Name, Role, Category */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.85rem' }}>
-                    <div
-                      style={{
-                        width: '36px',
-                        height: '36px',
-                        borderRadius: '6px',
-                        backgroundColor: 'rgba(0, 0, 0, 0.4)',
-                        border: '1px solid rgba(255, 255, 255, 0.1)',
-                        display: 'flex',
-                        alignItems: 'center',
-                        justifyContent: 'center',
-                        flexShrink: 0,
-                      }}
-                    >
-                      {LogoComp ? <LogoComp size={20} /> : <AlertCircle size={16} color="#EF4444" />}
-                    </div>
-
-                    <div>
-                      <div style={{ display: 'flex', alignItems: 'center', gap: '0.5rem', flexWrap: 'wrap' }}>
-                        <span style={{ fontSize: '0.92rem', fontWeight: 600, color: 'var(--color-ivory, #F6F3EC)' }}>
-                          {tech.name}
-                        </span>
-                        <span
-                          style={{
-                            fontSize: '0.68rem',
-                            padding: '0.1rem 0.45rem',
-                            borderRadius: '4px',
-                            fontWeight: 600,
-                            backgroundColor:
-                              tech.status === 'published'
-                                ? 'rgba(16, 185, 129, 0.12)'
-                                : tech.status === 'draft'
-                                ? 'rgba(234, 179, 8, 0.12)'
-                                : 'rgba(239, 68, 68, 0.12)',
-                            color:
-                              tech.status === 'published'
-                                ? '#10B981'
-                                : tech.status === 'draft'
-                                ? '#EAB308'
-                                : '#EF4444',
-                          }}
-                        >
-                          {tech.status}
-                        </span>
-
-                        {isOccupyingOrbit && (
-                          <span
-                            style={{
-                              fontSize: '0.68rem',
-                              padding: '0.1rem 0.45rem',
-                              borderRadius: '4px',
-                              fontWeight: 600,
-                              backgroundColor: 'rgba(201, 164, 92, 0.15)',
-                              color: 'var(--color-gold, #C9A45C)',
-                              border: '1px solid rgba(201, 164, 92, 0.3)',
-                            }}
-                          >
-                            Orbit Slot {slotIdx}
-                          </span>
-                        )}
-                      </div>
-
-                      <div style={{ fontSize: '0.75rem', color: 'var(--color-text-dim, #9A9AA8)', marginTop: '0.15rem' }}>
-                        <span style={{ color: 'var(--color-gold-light, #E4C88A)' }}>{tech.category}</span> • {tech.role}
-                      </div>
-                    </div>
-                  </div>
-
-                  {/* Right: Actions */}
-                  <div style={{ display: 'flex', alignItems: 'center', gap: '0.4rem' }}>
-                    {/* Reorder Buttons */}
-                    <button
-                      type="button"
-                      onClick={() => handleMoveTech(idx, 'up')}
-                      disabled={idx === 0}
-                      title="Move up"
-                      style={{
-                        padding: '0.3rem',
-                        borderRadius: '4px',
-                        border: '1px solid rgba(255, 255, 255, 0.1)',
-                        backgroundColor: 'transparent',
-                        color: idx === 0 ? 'rgba(255,255,255,0.2)' : 'var(--color-ivory, #F6F3EC)',
-                        cursor: idx === 0 ? 'not-allowed' : 'pointer',
-                      }}
-                    >
-                      <ChevronUp size={13} />
-                    </button>
-                    <button
-                      type="button"
-                      onClick={() => handleMoveTech(idx, 'down')}
-                      disabled={idx === filteredTechs.length - 1}
-                      title="Move down"
-                      style={{
-                        padding: '0.3rem',
-                        borderRadius: '4px',
-                        border: '1px solid rgba(255, 255, 255, 0.1)',
-                        backgroundColor: 'transparent',
-                        color: idx === filteredTechs.length - 1 ? 'rgba(255,255,255,0.2)' : 'var(--color-ivory, #F6F3EC)',
-                        cursor: idx === filteredTechs.length - 1 ? 'not-allowed' : 'pointer',
-                      }}
-                    >
-                      <ChevronDown size={13} />
-                    </button>
-
-                    {/* Edit Button */}
-                    <button
-                      type="button"
-                      onClick={() => handleOpenEditTech(tech)}
-                      title="Edit technology"
-                      style={{
-                        padding: '0.35rem 0.65rem',
-                        borderRadius: '4px',
-                        border: '1px solid rgba(201, 164, 92, 0.3)',
-                        backgroundColor: 'rgba(201, 164, 92, 0.08)',
-                        color: 'var(--color-gold, #C9A45C)',
-                        fontSize: '0.78rem',
-                        display: 'flex',
-                        alignItems: 'center',
-                        gap: '0.3rem',
-                        cursor: 'pointer',
-                      }}
-                    >
-                      <Edit3 size={13} />
-                      <span>Edit</span>
-                    </button>
-
-                    {/* Archive / Restore Button */}
-                    {tech.status === 'archived' ? (
-                      <button
-                        type="button"
-                        onClick={() => handleRestoreTech(tech)}
-                        title="Restore technology"
-                        style={{
-                          padding: '0.35rem 0.65rem',
-                          borderRadius: '4px',
-                          border: '1px solid rgba(16, 185, 129, 0.3)',
-                          backgroundColor: 'rgba(16, 185, 129, 0.08)',
-                          color: '#10B981',
-                          fontSize: '0.78rem',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.3rem',
-                          cursor: 'pointer',
-                        }}
-                      >
-                        <RefreshCw size={13} />
-                        <span>Restore</span>
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => handleArchiveTech(tech)}
-                        disabled={isOccupyingOrbit}
-                        title={
-                          isOccupyingOrbit
-                            ? 'Cannot archive technology while it occupies an active Orbit slot'
-                            : 'Archive technology'
-                        }
-                        style={{
-                          padding: '0.35rem 0.65rem',
-                          borderRadius: '4px',
-                          border: '1px solid rgba(234, 179, 8, 0.3)',
-                          backgroundColor: 'rgba(234, 179, 8, 0.08)',
-                          color: isOccupyingOrbit ? 'rgba(234, 179, 8, 0.4)' : '#EAB308',
-                          fontSize: '0.78rem',
-                          display: 'flex',
-                          alignItems: 'center',
-                          gap: '0.3rem',
-                          cursor: isOccupyingOrbit ? 'not-allowed' : 'pointer',
-                        }}
-                      >
-                        <Archive size={13} />
-                        <span>Archive</span>
-                      </button>
-                    )}
-
-                    {/* Delete Button */}
-                    <button
-                      type="button"
-                      onClick={() => handleDeleteTech(tech)}
-                      disabled={isOccupyingOrbit}
-                      title={
-                        isOccupyingOrbit
-                          ? 'Cannot delete technology while it occupies an active Orbit slot'
-                          : 'Delete technology'
-                      }
-                      style={{
-                        padding: '0.35rem 0.55rem',
-                        borderRadius: '4px',
-                        border: '1px solid rgba(239, 68, 68, 0.3)',
-                        backgroundColor: 'rgba(239, 68, 68, 0.08)',
-                        color: isOccupyingOrbit ? 'rgba(239, 68, 68, 0.4)' : '#EF4444',
-                        cursor: isOccupyingOrbit ? 'not-allowed' : 'pointer',
-                      }}
-                    >
-                      <Trash2 size={13} />
-                    </button>
-                  </div>
-                </div>
+                  tech={tech}
+                  index={idx}
+                  total={filteredTechs.length}
+                  slotIdx={slotIdx}
+                  onMoveUp={() => handleMoveTech(idx, 'up')}
+                  onMoveDown={() => handleMoveTech(idx, 'down')}
+                  onEdit={() => handleOpenEditTech(tech)}
+                  onArchive={() => handleArchiveTech(tech)}
+                  onRestore={() => handleRestoreTech(tech)}
+                  onDelete={() => handleDeleteTech(tech)}
+                />
               );
             })
           )}

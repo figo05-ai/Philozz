@@ -141,8 +141,9 @@ Camera positioning across scroll sections is managed within `SceneDirector.tsx`'
   - `?motion=off`: Disables camera scrub transitions and character sway, adhering to `prefers-reduced-motion`.
 - **Keyboard & Screen Reader Support**: Includes a skip link, semantic HTML landmarks (`<header>`, `<main>`, `<section>`, `<footer>`), ARIA attributes, and accessible mobile drawer with `Escape` key listeners.
 
-### Smoke tests
+### Tests
 ```bash
+npm run test:unit
 npm run build
 npm run test:e2e
 ```
