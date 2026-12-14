@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     blog?.description ||
     'Engineering notes, architectural postmortems, database query optimizations, and backend best practices written by Felopater Nabil (PHILOZZ).';
-  const ogImage = blog?.ogImageUrl || seoConfig.defaultOgImage || '/images/philozz-cinematic-hero.png';
+  const ogImage = blog?.ogImageUrl || seoConfig.defaultOgImage || '/images/philozz-og-1200x630.jpg';
 
   return {
     title,

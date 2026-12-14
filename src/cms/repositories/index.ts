@@ -73,6 +73,12 @@ export interface CMSRepositories {
 export function createRepositories(source?: RepositoryDataSource): CMSRepositories {
   const targetSource = source ?? getRepositoryDataSource();
 
+  if (process.env.NODE_ENV === 'production' && targetSource === 'local') {
+    console.warn(
+      '[cms] CMS_DATA_SOURCE=local in production. Admin writes are in-memory and will not persist across requests. Set CMS_DATA_SOURCE=firestore for durable content.'
+    );
+  }
+
   if (targetSource === 'firestore') {
     return {
       projects: new FirestoreProjectRepository(),

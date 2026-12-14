@@ -4,7 +4,7 @@ import './globals.css';
 
 const playfair = Playfair_Display({
   subsets: ['latin'],
-  weight: ['600', '700', '800', '900'],
+  weight: ['400', '700', '800'],
   style: ['normal', 'italic'],
   variable: '--font-playfair',
   display: 'swap',
@@ -12,7 +12,7 @@ const playfair = Playfair_Display({
 
 const plusJakarta = Plus_Jakarta_Sans({
   subsets: ['latin'],
-  weight: ['300', '400', '500', '600', '700', '800'],
+  weight: ['400', '500', '600', '700'],
   variable: '--font-jakarta',
   display: 'swap',
 });
@@ -24,11 +24,14 @@ const jetbrainsMono = JetBrains_Mono({
   display: 'swap',
 });
 
+// Decorative signature only. Keep it out of the critical preload set so the
+// hero image and body font win the first bandwidth race on mobile.
 const caveat = Caveat({
   subsets: ['latin'],
-  weight: ['600', '700'],
+  weight: ['600'],
   variable: '--font-caveat',
   display: 'swap',
+  preload: false,
 });
 
 import { getPersonAndWebSiteJsonLd, SITE_CONFIG } from '@/lib/seoData';
@@ -49,7 +52,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const siteTitle = seoConfig.siteTitle || `${brandInfo.name || SITE_CONFIG.name} // ${brandInfo.role || SITE_CONFIG.role}`;
   const titleTemplate = seoConfig.titleTemplate || `%s // ${brandInfo.name || SITE_CONFIG.name}`;
   const description = seoConfig.defaultDescription || SITE_CONFIG.description;
-  const ogImage = seoConfig.defaultOgImage || '/images/philozz-cinematic-hero.png';
+  const ogImage = seoConfig.defaultOgImage || '/images/philozz-og-1200x630.jpg';
   const authorName = brandInfo.developerName || SITE_CONFIG.developerName;
   const brandName = brandInfo.name || SITE_CONFIG.name;
   const roleName = brandInfo.role || SITE_CONFIG.role;

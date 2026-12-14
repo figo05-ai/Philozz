@@ -34,7 +34,7 @@ import {
 } from '@/app/admin/seo/actions';
 import { MediaField } from './MediaField';
 
-const CANONICAL_ORIGIN = 'https://philozz.com';
+const CANONICAL_ORIGIN = 'https://www.philozz.com';
 
 function computeJsonLdPreview(brand: BrandInfoEntity, seo: SiteSeoConfigEntity) {
   const locality = brand.location ? brand.location.split(',')[0].trim() : 'Alexandria';
@@ -334,7 +334,7 @@ export function SeoStudioView({
               )}
             </div>
             <p style={{ fontSize: '0.8rem', color: 'var(--color-text-dim, #9A9AA8)', marginTop: '0.15rem' }}>
-              Repository: <strong style={{ color: 'var(--color-ivory, #F6F3EC)' }}>{dataSource}</strong> | Canonical: <strong style={{ color: 'var(--color-gold-light, #E4C88A)', fontFamily: 'var(--font-mono)' }}>https://philozz.com</strong>
+              Repository: <strong style={{ color: 'var(--color-ivory, #F6F3EC)' }}>{dataSource}</strong> | Canonical: <strong style={{ color: 'var(--color-gold-light, #E4C88A)', fontFamily: 'var(--font-mono)' }}>https://www.philozz.com</strong>
             </p>
           </div>
         </div>
@@ -548,7 +548,7 @@ export function SeoStudioView({
                 label="Default OG Image URL / Reference"
                 value={config.defaultOgImage}
                 onChange={(val) => updateField('defaultOgImage', val)}
-                placeholder="/images/philozz-cinematic-hero.png"
+                placeholder="/images/philozz-og-1200x630.jpg"
                 description="Relative asset path (e.g. /images/...) or secure https:// image."
                 folder="brand"
               />
@@ -687,7 +687,7 @@ export function SeoStudioView({
                 Homepage (<code>/</code>) SEO Override
               </h3>
               <span style={{ fontSize: '0.75rem', color: 'var(--color-gold-light, #E4C88A)', fontFamily: 'var(--font-mono)' }}>
-                Canonical: https://philozz.com
+                Canonical: https://www.philozz.com
               </span>
             </div>
 
@@ -736,7 +736,7 @@ export function SeoStudioView({
                 Projects Archive (<code>/projects</code>) SEO
               </h3>
               <span style={{ fontSize: '0.75rem', color: 'var(--color-gold-light, #E4C88A)', fontFamily: 'var(--font-mono)' }}>
-                Canonical: https://philozz.com/projects
+                Canonical: https://www.philozz.com/projects
               </span>
             </div>
 
@@ -785,7 +785,7 @@ export function SeoStudioView({
                 Blog & Notes Archive (<code>/blog</code>) SEO
               </h3>
               <span style={{ fontSize: '0.75rem', color: 'var(--color-gold-light, #E4C88A)', fontFamily: 'var(--font-mono)' }}>
-                Canonical: https://philozz.com/blog
+                Canonical: https://www.philozz.com/blog
               </span>
             </div>
 
@@ -959,8 +959,8 @@ export function SeoStudioView({
               >
 {`User-Agent: *
 ${config.allowIndexing ? 'Allow: /' : 'Disallow: /'}
-${config.allowIndexing && config.disallowApiRoutes ? 'Disallow: /api/\n' : ''}${config.allowIndexing && config.disallowAdminRoutes ? 'Disallow: /admin/\n' : ''}Host: https://philozz.com
-Sitemap: https://philozz.com/sitemap.xml`}
+${config.allowIndexing && config.disallowApiRoutes ? 'Disallow: /api/\n' : ''}${config.allowIndexing && config.disallowAdminRoutes ? 'Disallow: /admin/\n' : ''}Host: https://www.philozz.com
+Sitemap: https://www.philozz.com/sitemap.xml`}
               </pre>
             </div>
 

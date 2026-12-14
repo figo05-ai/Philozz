@@ -16,7 +16,17 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     siteContentRepository.getTechnologies(),
   ]);
 
-  const siteLastModified = seoConfig.updatedAt ? new Date(seoConfig.updatedAt) : new Date();
+  const contentTimestamps = [
+    seoConfig.updatedAt,
+    ...projects.map((p) => p.updatedAt || p.createdAt),
+    ...notes.map((n) => n.updatedAt || n.publishedAt || parseIsoDate(n.date)),
+  ]
+    .map((value) => (value ? Date.parse(value) : Number.NaN))
+    .filter(Number.isFinite);
+
+  const siteLastModified = new Date(
+    contentTimestamps.length > 0 ? Math.max(...contentTimestamps) : Date.now()
+  );
 
   // Deduplication map: URL -> SitemapItem
   const urlMap = new Map<string, MetadataRoute.Sitemap[number]>();

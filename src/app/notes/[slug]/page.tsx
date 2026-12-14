@@ -33,7 +33,7 @@ export async function generateMetadata({
   const title = note.seoTitle || note.title;
   const description = note.seoDescription || note.abstract;
   const canonicalUrl = `/notes/${note.slug}`;
-  const ogImage = note.ogImageUrl || '/images/philozz-cinematic-hero.png';
+  const ogImage = note.ogImageUrl || '/images/philozz-og-1200x630.jpg';
   const publishedTime = parseIsoDate(note.date);
 
   return {

@@ -85,7 +85,7 @@ export function getFirebaseServerConfig(): FirebaseServerConfig | null {
     ownerUid: process.env.ADMIN_OWNER_UID,
     sessionCookieName: process.env.SESSION_COOKIE_NAME || '__session',
     sessionExpiryDays: validExpiry,
-    siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://philozz.com',
+    siteUrl: process.env.NEXT_PUBLIC_SITE_URL || 'https://www.philozz.com',
   };
 }
 

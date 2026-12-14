@@ -34,7 +34,7 @@ export async function generateMetadata({
   const title = project.seoTitle || `${project.title}: ${project.tagline}`;
   const description = project.seoDescription || project.summary;
   const canonicalUrl = `/work/${project.slug}`;
-  const ogImage = project.ogImageUrl || '/images/philozz-cinematic-hero.png';
+  const ogImage = project.ogImageUrl || '/images/philozz-og-1200x630.jpg';
 
   return {
     title,

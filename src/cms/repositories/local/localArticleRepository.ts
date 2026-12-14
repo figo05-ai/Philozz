@@ -16,6 +16,8 @@ import {
 import { ContentStatus } from '../../models/project';
 import { IArticleRepository } from '../types';
 
+const LOCAL_CONTENT_UPDATED_AT = new Date().toISOString();
+
 function parseDateToIso(dateStr?: string): string {
   if (!dateStr) return '2026-01-01T00:00:00.000Z';
   const d = new Date(dateStr);
@@ -45,7 +47,7 @@ function mapToArticleEntity(slug: string, index: number): ArticleEntity {
     status: 'published' as ContentStatus,
     displayOrder: index + 1,
     createdAt: '2026-01-01T00:00:00.000Z',
-    updatedAt: '2026-04-15T00:00:00.000Z',
+    updatedAt: LOCAL_CONTENT_UPDATED_AT,
   };
 }
 

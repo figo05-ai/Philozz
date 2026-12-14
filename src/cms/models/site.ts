@@ -183,7 +183,7 @@ export const DEFAULT_SEO_CONFIG: SiteSeoConfigEntity = {
     'Docker',
     'PHP 8.3',
   ],
-  defaultOgImage: '/images/philozz-cinematic-hero.png',
+  defaultOgImage: '/images/philozz-og-1200x630.jpg',
   twitterCard: 'summary_large_image',
   twitterCreator: '@philozz',
   locale: 'en_US',
@@ -191,19 +191,19 @@ export const DEFAULT_SEO_CONFIG: SiteSeoConfigEntity = {
     title: 'PHILOZZ // Full-Stack Software Engineer',
     description:
       'Portfolio and Engineering Journal of Felopater Nabil (PHILOZZ), a Backend-focused Full-Stack Software Engineer specializing in Laravel, system architecture, database optimization, and high-concurrency queue topologies.',
-    ogImageUrl: '/images/philozz-cinematic-hero.png',
+    ogImageUrl: '/images/philozz-og-1200x630.jpg',
   },
   projectsArchive: {
     title: 'Selected Engineering Projects',
     description:
       'A collection of verified production software systems, backend architectures, high-concurrency queue platforms, and database designs engineered by Felopater Nabil (PHILOZZ).',
-    ogImageUrl: '/images/philozz-cinematic-hero.png',
+    ogImageUrl: '/images/philozz-og-1200x630.jpg',
   },
   blogArchive: {
     title: 'Engineering Journal & Technical Notes',
     description:
       'Engineering notes, architectural postmortems, database query optimizations, and backend best practices written by Felopater Nabil (PHILOZZ).',
-    ogImageUrl: '/images/philozz-cinematic-hero.png',
+    ogImageUrl: '/images/philozz-og-1200x630.jpg',
   },
   allowIndexing: true,
   disallowAdminRoutes: true,

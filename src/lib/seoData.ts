@@ -10,10 +10,10 @@ export const SITE_CONFIG = {
   developerName: BRAND_INFO.developerName, // 'Felopater Nabil'
   role: BRAND_INFO.role, // 'Full-Stack Software Engineer'
   tagline: BRAND_INFO.tagline, // 'Full-Stack Engineer. Backend at Heart.'
-  url: 'https://philozz.com',
+  url: 'https://www.philozz.com',
   description:
     'Portfolio and Engineering Journal of Philopater Nabil (PHILOZZ), a Backend-focused Full-Stack Software Engineer specializing in Laravel, system architecture, database optimization, and high-concurrency queue topologies.',
-  ogImage: 'https://philozz.com/images/philozz-cinematic-hero.png',
+  ogImage: 'https://www.philozz.com/images/philozz-og-1200x630.jpg',
   locale: 'en_US',
   github: BRAND_INFO.github,
   linkedin: BRAND_INFO.linkedin,

@@ -9,12 +9,11 @@ import { ArticleEntity } from '@/cms/models/article';
 
 export async function generateMetadata(): Promise<Metadata> {
   const seoConfig = await siteContentRepository.getSeoConfig();
-  const brand = await siteContentRepository.getBrandInfo();
 
-  const title = `Engineering Atlas // ${brand?.name || 'PHILOZZ'} — Knowledge Architecture`;
+  const title = 'Engineering Atlas — Knowledge Architecture';
   const description =
     'A living map of the technologies I use, the systems I build, and the knowledge I continue to explore. Curated technical capabilities, disciplines, and architectural topologies.';
-  const ogImage = seoConfig.defaultOgImage || '/images/philozz-cinematic-hero.png';
+  const ogImage = seoConfig.defaultOgImage || '/images/philozz-og-1200x630.jpg';
 
   return {
     title,

@@ -10,7 +10,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
   const title = hp?.title || seoConfig.siteTitle;
   const description = hp?.description || seoConfig.defaultDescription;
-  const ogImage = hp?.ogImageUrl || seoConfig.defaultOgImage || '/images/philozz-cinematic-hero.png';
+  const ogImage = hp?.ogImageUrl || seoConfig.defaultOgImage || '/images/philozz-og-1200x630.jpg';
 
   return {
     title,

@@ -13,7 +13,7 @@ export async function generateMetadata(): Promise<Metadata> {
   const description =
     proj?.description ||
     'A collection of verified production software systems, backend architectures, high-concurrency queue platforms, and database designs engineered by Felopater Nabil (PHILOZZ).';
-  const ogImage = proj?.ogImageUrl || seoConfig.defaultOgImage || '/images/philozz-cinematic-hero.png';
+  const ogImage = proj?.ogImageUrl || seoConfig.defaultOgImage || '/images/philozz-og-1200x630.jpg';
 
   return {
     title,

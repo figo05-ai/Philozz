@@ -677,8 +677,8 @@ export function SettingsStudioView({
               <input
                 type="text"
                 className="admin-form-input"
-                value={(config as any).facebook || ''}
-                onChange={(e) => updateField('facebook' as any, e.target.value)}
+                value={config.facebook || ''}
+                onChange={(e) => updateField('facebook', e.target.value)}
               />
             </div>
           </div>
@@ -1039,7 +1039,7 @@ export function SettingsStudioView({
             <div style={{ padding: '1rem', backgroundColor: 'rgba(255, 255, 255, 0.02)', borderRadius: '6px', border: '1px solid rgba(255, 255, 255, 0.06)' }}>
               <div style={{ fontSize: '0.75rem', color: 'var(--color-text-dim, #9A9AA8)' }}>Canonical Production Origin</div>
               <div style={{ color: 'var(--color-ivory, #F6F3EC)', fontWeight: 600, marginTop: '0.2rem', fontFamily: 'monospace' }}>
-                https://philozz.com
+                https://www.philozz.com
               </div>
               <div style={{ fontSize: '0.72rem', color: '#10B981', marginTop: '0.2rem' }}>
                 Strictly enforced across sitemaps &amp; meta

@@ -16,6 +16,10 @@ import {
 } from '../../models/project';
 import { IProjectRepository } from '../types';
 
+// Local content is compiled into the deployment, so its last modification
+// timestamp is the build time. Keeps sitemap lastmod honest for static data.
+const LOCAL_CONTENT_UPDATED_AT = new Date().toISOString();
+
 function mapToProjectEntity(slug: string, index: number): ProjectEntity {
   const p = PROJECTS.find((item) => item.slug === slug);
   if (!p) {
@@ -63,7 +67,7 @@ function mapToProjectEntity(slug: string, index: number): ProjectEntity {
     featuredOrder: index < 3 ? index + 1 : undefined,
     displayOrder: index + 1,
     createdAt: '2026-01-01T00:00:00.000Z',
-    updatedAt: '2026-04-15T00:00:00.000Z',
+    updatedAt: LOCAL_CONTENT_UPDATED_AT,
     publishedAt: '2026-01-01T00:00:00.000Z',
     isDeleted: false,
   };
