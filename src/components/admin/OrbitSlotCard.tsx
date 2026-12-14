@@ -1,3 +1,4 @@
+import React from 'react';
 import { AlertCircle } from 'lucide-react';
 import type { TechnologyEntity } from '@/cms/models/technology';
 import { getTechLogo } from '@/components/TechLogos';
@@ -28,7 +29,7 @@ export function OrbitSlotCard({
   isDuplicate,
   onAssign,
 }: OrbitSlotCardProps) {
-  const LogoComp = assignedTech?.logoKey ? getTechLogo(assignedTech.logoKey) : null;
+  const Logo = assignedTech?.logoKey ? getTechLogo(assignedTech.logoKey) : null;
 
   return (
     <div
@@ -87,7 +88,7 @@ export function OrbitSlotCard({
             justifyContent: 'center',
           }}
         >
-          {LogoComp ? <LogoComp size={18} /> : <AlertCircle size={14} color="#EF4444" />}
+          {Logo ? React.createElement(Logo, { size: 18 }) : <AlertCircle size={14} color="#EF4444" />}
         </div>
 
         <select

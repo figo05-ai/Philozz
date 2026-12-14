@@ -25,7 +25,7 @@ const nextConfig: NextConfig = {
               "object-src 'none'",
               "frame-ancestors 'none'",
               "form-action 'self'",
-              "script-src 'self' 'unsafe-inline' 'unsafe-eval' https://apis.google.com https://www.gstatic.com",
+              "script-src 'self' 'unsafe-inline' https://apis.google.com https://www.gstatic.com",
               "style-src 'self' 'unsafe-inline'",
               "img-src 'self' data: blob: https://ik.imagekit.io https://firebasestorage.googleapis.com https://*.googleusercontent.com",
               "font-src 'self' data:",
