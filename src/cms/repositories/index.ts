@@ -42,21 +42,49 @@ export * from './firestore';
 
 export type RepositoryDataSource = 'local' | 'firestore';
 
+function isProductionRuntime(): boolean {
+  return process.env.NODE_ENV === 'production' && process.env.NEXT_PHASE !== 'phase-production-build';
+}
+
+function hasFirebaseAdminConfig(): boolean {
+  return Boolean(
+    process.env.FIRESTORE_EMULATOR_HOST ||
+      (process.env.FIREBASE_PROJECT_ID &&
+        process.env.FIREBASE_CLIENT_EMAIL &&
+        process.env.FIREBASE_PRIVATE_KEY)
+  );
+}
+
 export function getRepositoryDataSource(): RepositoryDataSource {
   const raw = process.env.CMS_DATA_SOURCE;
-  if (!raw || raw.trim() === '') {
-    return 'local';
+  const requested = (
+    !raw || raw.trim() === '' ? 'local' : raw.toLowerCase().trim()
+  ) as RepositoryDataSource;
+
+  if (requested !== 'local' && requested !== 'firestore') {
+    throw new Error(
+      `Invalid CMS_DATA_SOURCE configuration: "${raw}". Supported values are "local" or "firestore".`
+    );
   }
-  const envSource = raw.toLowerCase().trim();
-  if (envSource === 'firestore') {
-    return 'firestore';
+
+  // Production must never write CMS content into an in-memory repository.
+  // Keep the build phase on the requested source (CI can build without cloud
+  // credentials), then force Firestore at runtime when it is configured.
+  if (
+    requested === 'local' &&
+    isProductionRuntime() &&
+    process.env.ALLOW_LOCAL_CMS_IN_PRODUCTION !== 'true'
+  ) {
+    if (hasFirebaseAdminConfig()) {
+      console.warn('[cms] Production runtime is using Firestore instead of the in-memory local CMS.');
+      return 'firestore';
+    }
+    console.warn(
+      '[cms] Production runtime requested the local CMS but Firebase Admin credentials are missing; falling back to local content. Set FIREBASE_* or ALLOW_LOCAL_CMS_IN_PRODUCTION=true explicitly.'
+    );
   }
-  if (envSource === 'local') {
-    return 'local';
-  }
-  throw new Error(
-    `Invalid CMS_DATA_SOURCE configuration: "${raw}". Supported values are "local" or "firestore".`
-  );
+
+  return requested;
 }
 
 export interface CMSRepositories {
@@ -72,12 +100,6 @@ export interface CMSRepositories {
  */
 export function createRepositories(source?: RepositoryDataSource): CMSRepositories {
   const targetSource = source ?? getRepositoryDataSource();
-
-  if (process.env.NODE_ENV === 'production' && targetSource === 'local') {
-    console.warn(
-      '[cms] CMS_DATA_SOURCE=local in production. Admin writes are in-memory and will not persist across requests. Set CMS_DATA_SOURCE=firestore for durable content.'
-    );
-  }
 
   if (targetSource === 'firestore') {
     return {

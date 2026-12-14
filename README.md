@@ -133,6 +133,7 @@ Camera positioning across scroll sections is managed within `SceneDirector.tsx`'
 
 ## 5. Performance, Accessibility & Test Hooks
 
+- **Mobile WebGL**: The fixed 3D canvas is desktop-only. Mobile renders the DOM hero and CSS/SVG visuals to avoid a continuous GPU/main-thread cost on phones.
 - **DPR Hard Cap**: Max `1.0` on mobile viewports and `1.5` on desktop to prevent mobile GPU throttling.
 - **Frame Loop Management**: The render loop pauses when the document is hidden (`document.visibilityState === 'hidden'`).
 - **Deterministic Test Query Overrides**:
@@ -149,6 +150,31 @@ Camera positioning across scroll sections is managed within `SceneDirector.tsx`'
 
 ---
 
-## 7. License & Integrity
+## 7. Production CMS & Firestore
+
+Local data (`CMS_DATA_SOURCE=local`) is compiled into the build and is intended for development. Production runtime automatically switches to Firestore when Firebase Admin credentials are present (`FIREBASE_PROJECT_ID`, `FIREBASE_CLIENT_EMAIL`, `FIREBASE_PRIVATE_KEY`), so admin writes persist across requests.
+
+```bash
+# 1. Verify the local -> Firestore bundle without writing
+npx tsx scripts/migrate-to-firestore.ts
+
+# 2. Apply explicit live migration (requires owner consent)
+LIVE_MIGRATION_AUTHORIZED=true npx tsx scripts/migrate-to-firestore.ts --live
+```
+
+Production environment:
+
+```env
+CMS_DATA_SOURCE=firestore
+FIREBASE_PROJECT_ID=...
+FIREBASE_CLIENT_EMAIL=...
+FIREBASE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n...\n-----END PRIVATE KEY-----\n"
+```
+
+`ALLOW_LOCAL_CMS_IN_PRODUCTION=true` is an explicit escape hatch for local-only production testing; it disables durable CMS writes and should not be used for the public site.
+
+---
+
+## 8. License & Integrity
 
 This prototype uses 100% original procedural geometry and custom styling. No restricted, third-party, or proprietary 3D assets or reference code were copied or reused. All code is licensed under the MIT License.
