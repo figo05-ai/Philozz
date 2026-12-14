@@ -1,6 +1,6 @@
 'use client';
 
-import React, { useSyncExternalStore } from 'react';
+import React, { useEffect, useState, useSyncExternalStore } from 'react';
 import dynamic from 'next/dynamic';
 import { Navigation } from '@/components/Navigation';
 import { HeroScene } from '@/scenes/HeroScene';
@@ -53,6 +53,31 @@ export function HomePageClient({
     () => false
   );
   const { isWebGLDisabled, isMotionDisabled, isMobile } = useTestOverrides();
+  const [isCanvasReady, setIsCanvasReady] = useState(false);
+
+  // Defer the desktop WebGL bundle until the browser is idle so the hero image,
+  // fonts and first paint win the critical path.
+  useEffect(() => {
+    if (!isMounted || isMobile || isWebGLDisabled) return;
+
+    let cancelled = false;
+    const mount = () => {
+      if (!cancelled) setIsCanvasReady(true);
+    };
+    const requestIdle = window.requestIdleCallback;
+    if (typeof requestIdle === 'function') {
+      const id = requestIdle(mount, { timeout: 2000 });
+      return () => {
+        cancelled = true;
+        window.cancelIdleCallback?.(id);
+      };
+    }
+    const timer = window.setTimeout(mount, 1000);
+    return () => {
+      cancelled = true;
+      window.clearTimeout(timer);
+    };
+  }, [isMounted, isMobile, isWebGLDisabled]);
 
   return (
     <>
@@ -61,7 +86,7 @@ export function HomePageClient({
 
       {/* 3D Luxury Background Cosmos (desktop only: the fixed WebGL loop is too
           expensive for phone GPUs and the mobile hero is fully DOM-rendered) */}
-      {isMounted && !isMobile && (
+      {isMounted && !isMobile && isCanvasReady && (
         <PortfolioCanvas
           isWebGLDisabled={isWebGLDisabled}
           isMotionDisabled={isMotionDisabled}

@@ -141,6 +141,17 @@ Camera positioning across scroll sections is managed within `SceneDirector.tsx`'
   - `?motion=off`: Disables camera scrub transitions and character sway, adhering to `prefers-reduced-motion`.
 - **Keyboard & Screen Reader Support**: Includes a skip link, semantic HTML landmarks (`<header>`, `<main>`, `<section>`, `<footer>`), ARIA attributes, and accessible mobile drawer with `Escape` key listeners.
 
+### Smoke tests
+```bash
+npm run build
+npm run test:e2e
+```
+
+If the local Playwright browser version is unavailable, either run `npx playwright install chromium` or point the config at an existing binary:
+```bash
+PLAYWRIGHT_CHROMIUM_EXECUTABLE=/path/to/chrome npm run test:e2e
+```
+
 ---
 
 ## 6. Known Limitations
