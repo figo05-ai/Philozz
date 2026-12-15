@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useSyncExternalStore } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { ProjectSchematicVisual } from '@/components/ProjectSchematicVisual';
+import { useMediaQuery } from '@/lib/useMediaQuery';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -33,6 +34,7 @@ export function SkillsToProjectsTransition() {
     getReducedMotionSnapshot,
     getServerSnapshot
   );
+  const isCompactViewport = useMediaQuery('(max-width: 1023px)');
 
   const overlayRef = useRef<HTMLDivElement>(null);
   const gridRef = useRef<HTMLDivElement>(null);
@@ -46,6 +48,40 @@ export function SkillsToProjectsTransition() {
     const projectsSection = document.getElementById('projects');
     const skillsSection = document.getElementById('skills');
     if (!projectsSection || !skillsSection) return;
+
+    if (isCompactViewport) {
+      const ctx = gsap.context(() => {
+        const targets = [
+          ...gsap.utils.toArray<HTMLElement>('.projects-header-wrapper > *'),
+          ...gsap.utils.toArray<HTMLElement>(
+            '.projects-horizontal-gallery .gallery-project-card'
+          ),
+          document.querySelector<HTMLElement>('.projects-toggle-wrapper'),
+        ].filter(Boolean) as HTMLElement[];
+
+        if (targets.length === 0) return;
+
+        gsap.fromTo(
+          targets,
+          { opacity: 0, y: 22 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            ease: 'power2.out',
+            stagger: 0.07,
+            clearProps: 'opacity,transform',
+            scrollTrigger: {
+              trigger: projectsSection,
+              start: 'top 82%',
+              once: true,
+            },
+          }
+        );
+      }, projectsSection);
+
+      return () => ctx.revert();
+    }
 
     const ctx = gsap.context(() => {
       const isMobile = window.innerWidth < 1024;
@@ -648,9 +684,9 @@ export function SkillsToProjectsTransition() {
       window.removeEventListener('resize', handleResize);
       ctx.revert();
     };
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, isCompactViewport]);
 
-  if (prefersReducedMotion) return null;
+  if (prefersReducedMotion || isCompactViewport) return null;
 
   return (
     <div

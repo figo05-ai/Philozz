@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useSyncExternalStore } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
+import { useMediaQuery } from '@/lib/useMediaQuery';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -30,6 +31,9 @@ export function AboutToSkillsTransition() {
     getReducedMotionSnapshot,
     getServerSnapshot
   );
+  // The SVG circuit overlay continuously repaints a blurred full-screen path.
+  // Keep it desktop-only and use a light transform/opacity reveal on small screens.
+  const isCompactViewport = useMediaQuery('(max-width: 1023px)');
 
   const containerRef = useRef<HTMLDivElement>(null);
   const pathRef = useRef<SVGPathElement>(null);
@@ -45,6 +49,40 @@ export function AboutToSkillsTransition() {
 
     const skillsSection = document.getElementById('skills');
     if (!skillsSection) return;
+
+    if (isCompactViewport) {
+      const ctx = gsap.context(() => {
+        const targets = [
+          document.querySelector<HTMLElement>('.tech-col-left'),
+          document.querySelector<HTMLElement>('.tech-orbit-stage'),
+          document.querySelector<HTMLElement>('.mobile-tech-chips'),
+          document.querySelector<HTMLElement>('.tech-focus-console'),
+          ...gsap.utils.toArray<HTMLElement>('.discipline-compact-row'),
+        ].filter(Boolean) as HTMLElement[];
+
+        if (targets.length === 0) return;
+
+        gsap.fromTo(
+          targets,
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            ease: 'power2.out',
+            stagger: 0.06,
+            clearProps: 'transform,opacity',
+            scrollTrigger: {
+              trigger: skillsSection,
+              start: 'top 82%',
+              once: true,
+            },
+          }
+        );
+      }, skillsSection);
+
+      return () => ctx.revert();
+    }
 
     let pathLength = 0;
     let isMobile = window.innerWidth <= 960;
@@ -531,9 +569,9 @@ export function AboutToSkillsTransition() {
       window.removeEventListener('resize', handleResize);
       ctx.revert();
     };
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, isCompactViewport]);
 
-  if (prefersReducedMotion) return null;
+  if (prefersReducedMotion || isCompactViewport) return null;
 
   return (
     <div

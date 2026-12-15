@@ -25,7 +25,7 @@ function getSnapshot(): string {
     params.get('motion') === 'off' ||
     params.get('motion') === 'false' ||
     window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  const mobile = window.innerWidth <= 900;
+  const mobile = window.innerWidth <= 960;
   return `${webgl}|${motion}|${mobile}`;
 }
 

@@ -18,14 +18,25 @@ export function PortfolioCanvas({
 }: PortfolioCanvasProps) {
   const [hasWebGLContextLoss, setHasWebGLContextLoss] = useState(false);
   const [isTabVisible, setIsTabVisible] = useState(true);
+  const [isIn3DZone, setIsIn3DZone] = useState(true);
   const scrollProgressRef = React.useRef<number>(0);
+  const isIn3DZoneRef = React.useRef(true);
 
-  // Passive natural scroll tracking without triggering React re-renders
+  // Passive natural scroll tracking without triggering React re-renders.
+  // React state only flips when the viewport leaves/enters the visible 3D zone
+  // so the render loop and canvas compositing stop below the Skills scene.
   useEffect(() => {
     const handleScroll = () => {
       const scrollY = window.scrollY;
       const totalHeight = document.documentElement.scrollHeight - window.innerHeight;
-      scrollProgressRef.current = totalHeight > 0 ? Math.min(1, Math.max(0, scrollY / totalHeight)) : 0;
+      const progress = totalHeight > 0 ? Math.min(1, Math.max(0, scrollY / totalHeight)) : 0;
+      scrollProgressRef.current = progress;
+
+      const inZone = progress < 0.56;
+      if (inZone !== isIn3DZoneRef.current) {
+        isIn3DZoneRef.current = inZone;
+        setIsIn3DZone(inZone);
+      }
     };
 
     window.addEventListener('scroll', handleScroll, { passive: true });
@@ -55,11 +66,21 @@ export function PortfolioCanvas({
   // DPR hard-cap per requirements: max 1.0 mobile, 1.5 desktop
   const dprCap: [number, number] = isMobile ? [1, 1] : [1, 1.5];
 
-  // Suspend frameloop when tab is hidden or when idle in non-3D regions
-  const frameLoopMode = isTabVisible ? 'always' : 'never';
+  // Suspend frameloop and hide the canvas when the tab is hidden or the
+  // visitor has scrolled past the visible 3D cosmos region.
+  const shouldRunLoop = isTabVisible && isIn3DZone;
+  const frameLoopMode: 'always' | 'demand' | 'never' = !shouldRunLoop
+    ? 'never'
+    : isMotionDisabled
+      ? 'demand'
+      : 'always';
 
   return (
-    <div className="canvas-background-fixed" aria-hidden="true">
+    <div
+      className="canvas-background-fixed"
+      aria-hidden="true"
+      style={{ visibility: shouldRunLoop ? 'visible' : 'hidden' }}
+    >
       <Canvas
         dpr={dprCap}
         frameloop={frameLoopMode}

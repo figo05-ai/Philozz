@@ -51,9 +51,10 @@ export function SceneDirector({
     }
 
     if (goldSpotRef.current) {
+      const elapsed = state.clock.getElapsedTime();
       goldSpotRef.current.position.set(
-        Math.sin(state.clock.getElapsedTime() * 0.4) * 2.5,
-        Math.cos(state.clock.getElapsedTime() * 0.3) * 2.0,
+        Math.sin(elapsed * 0.4) * 2.5,
+        Math.cos(elapsed * 0.3) * 2.0,
         2.0
       );
     }
@@ -73,8 +74,6 @@ export function SceneDirector({
         position={[5.0, 7.0, 6.0]}
         intensity={2.2}
         color="#FFE8B8"
-        castShadow
-        shadow-mapSize={[1024, 1024]}
       />
       <pointLight
         ref={goldSpotRef}

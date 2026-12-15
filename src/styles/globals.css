@@ -5848,6 +5848,56 @@ html.gateway-dismissed .golden-gateway-v3-overlay {
   }
 }
 
+/* ========================================================
+   MOBILE PERFORMANCE PASS
+   Keep the luxury art direction, but avoid continuous repaint
+   and backdrop-blur costs that throttle phone GPUs while scrolling.
+   ======================================================== */
+@media (max-width: 960px) {
+  /* Backdrop blur is one of the most expensive per-frame mobile effects.
+     All overlays use high-opacity surfaces, so the visual stays intact. */
+  *,
+  *::before,
+  *::after {
+    backdrop-filter: none !important;
+    -webkit-backdrop-filter: none !important;
+  }
+
+  /* Pause perpetual floating/pulsing loops on mobile. Static highlights,
+     hover/focus states and one-shot scroll reveals still animate. */
+  .tech-pedestal-node,
+  .portal-emerging-logo-wrap,
+  .compact-pulse-dot,
+  .schematic-pulse-dot,
+  .wireframe-status-dot {
+    animation: none !important;
+  }
+
+  /* Remove SVG/CSS blur filters from the technology orbit on phones. */
+  .portal-floor-shadow,
+  .portal-logo-glow,
+  .portal-logo-element,
+  .portal-front-layer,
+  .tech-orbit-svg [filter] {
+    filter: none !important;
+  }
+
+  /* Heavy desktop-only cinematic overlays are not used on small screens. */
+  .about-skills-circuit-overlay,
+  .skills-to-projects-transition-layer,
+  .projects-to-blog-transition-layer,
+  .final-commit-overlay {
+    display: none !important;
+  }
+
+  .hero-cinematic-bg-inner,
+  .hero-about-reveal-layer,
+  .transition-wireframe-frame,
+  .manuscript-folio {
+    will-change: auto !important;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .atlas-stat-card,
   .atlas-discipline-card,
@@ -5857,6 +5907,14 @@ html.gateway-dismissed .golden-gateway-v3-overlay {
   .atlas-tech-cta-btn {
     transition: none !important;
     transform: none !important;
+  }
+
+  .tech-pedestal-node,
+  .portal-emerging-logo-wrap,
+  .compact-pulse-dot,
+  .schematic-pulse-dot,
+  .wireframe-status-dot {
+    animation: none !important;
   }
 }
 

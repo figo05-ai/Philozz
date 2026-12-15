@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useSyncExternalStore } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Sparkles } from 'lucide-react';
+import { useMediaQuery } from '@/lib/useMediaQuery';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -31,6 +32,7 @@ export function BlogToContactTransition() {
     getReducedMotionSnapshot,
     getServerSnapshot
   );
+  const isCompactViewport = useMediaQuery('(max-width: 1023px)');
 
   const overlayRef = useRef<HTMLDivElement>(null);
   const backdropRef = useRef<HTMLDivElement>(null);
@@ -45,6 +47,41 @@ export function BlogToContactTransition() {
     const blogSection = document.getElementById('blog');
     const contactSection = document.getElementById('contact');
     if (!blogSection || !contactSection) return;
+
+    if (isCompactViewport) {
+      const ctx = gsap.context(() => {
+        const targets = [
+          document.querySelector<HTMLElement>('.contact-header-tag'),
+          document.querySelector<HTMLElement>('.contact-main-heading'),
+          document.querySelector<HTMLElement>('.contact-desc'),
+          document.querySelector<HTMLElement>('.contact-portrait-group'),
+          document.querySelector<HTMLElement>('.contact-cta-group'),
+          document.querySelector<HTMLElement>('.contact-channels-group'),
+        ].filter(Boolean) as HTMLElement[];
+
+        if (targets.length === 0) return;
+
+        gsap.fromTo(
+          targets,
+          { opacity: 0, y: 18 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            ease: 'power2.out',
+            stagger: 0.07,
+            clearProps: 'opacity,transform',
+            scrollTrigger: {
+              trigger: contactSection,
+              start: 'top 82%',
+              once: true,
+            },
+          }
+        );
+      }, contactSection);
+
+      return () => ctx.revert();
+    }
 
     const ctx = gsap.context(() => {
       // Select Blog elements for pullback & fade
@@ -426,9 +463,9 @@ export function BlogToContactTransition() {
       window.removeEventListener('resize', handleResize);
       ctx.revert();
     };
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, isCompactViewport]);
 
-  if (prefersReducedMotion) {
+  if (prefersReducedMotion || isCompactViewport) {
     return null;
   }
 

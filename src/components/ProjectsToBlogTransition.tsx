@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useSyncExternalStore } from 'react';
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { Sparkles, Feather } from 'lucide-react';
+import { useMediaQuery } from '@/lib/useMediaQuery';
 
 if (typeof window !== 'undefined') {
   gsap.registerPlugin(ScrollTrigger);
@@ -31,6 +32,7 @@ export function ProjectsToBlogTransition() {
     getReducedMotionSnapshot,
     getServerSnapshot
   );
+  const isCompactViewport = useMediaQuery('(max-width: 1023px)');
 
   const overlayRef = useRef<HTMLDivElement>(null);
   const folioRef = useRef<HTMLDivElement>(null);
@@ -45,6 +47,43 @@ export function ProjectsToBlogTransition() {
     const projectsSection = document.getElementById('projects');
     const blogSection = document.getElementById('blog');
     if (!projectsSection || !blogSection) return;
+
+    if (isCompactViewport) {
+      const ctx = gsap.context(() => {
+        const headerWrapper = document.querySelector<HTMLElement>('.notes-header-wrapper');
+        const headerElements = headerWrapper
+          ? (Array.from(headerWrapper.children) as HTMLElement[])
+          : [];
+        const targets = [
+          ...headerElements,
+          document.querySelector<HTMLElement>('.journal-portrait-card'),
+          ...gsap.utils.toArray<HTMLElement>('.journal-article-card'),
+          document.querySelector<HTMLElement>('.journal-toggle-wrapper'),
+        ].filter(Boolean) as HTMLElement[];
+
+        if (targets.length === 0) return;
+
+        gsap.fromTo(
+          targets,
+          { opacity: 0, y: 22 },
+          {
+            opacity: 1,
+            y: 0,
+            duration: 0.55,
+            ease: 'power2.out',
+            stagger: 0.05,
+            clearProps: 'opacity,transform',
+            scrollTrigger: {
+              trigger: blogSection,
+              start: 'top 82%',
+              once: true,
+            },
+          }
+        );
+      }, blogSection);
+
+      return () => ctx.revert();
+    }
 
     const ctx = gsap.context(() => {
       const isMobile = window.innerWidth < 1024;
@@ -557,9 +596,9 @@ export function ProjectsToBlogTransition() {
       window.removeEventListener('resize', handleResize);
       ctx.revert();
     };
-  }, [prefersReducedMotion]);
+  }, [prefersReducedMotion, isCompactViewport]);
 
-  if (prefersReducedMotion) return null;
+  if (prefersReducedMotion || isCompactViewport) return null;
 
   return (
     <div
