@@ -83,6 +83,7 @@ function computeJsonLdPreview(brand: BrandInfoEntity, seo: SiteSeoConfigEntity) 
         hasOccupation: {
           '@type': 'Occupation',
           name: brand.role,
+          alternateName: 'مهندس برمجيات متكامل',
           occupationLocation: {
             '@type': 'City',
             name: locality,

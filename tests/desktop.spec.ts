@@ -65,6 +65,8 @@ test('homepage exposes canonical person identity and ProfilePage schema', async 
   expect(html).toContain('<title>Philopater Nabil (PHILOZZ) — Full-Stack Software Engineer</title>');
   expect(html).toContain('also known as Felopater Nabil / PHILOZZ');
   expect(html).toContain('فيلوبتير نبيل');
+  expect(html).toContain('مهندس برمجيات متكامل');
+  expect(html).toContain('مهندس فيلوباتير نبيل');
   expect(html).toContain('rel="me noopener noreferrer"');
 
   const jsonLdBlocks = Array.from(
@@ -88,6 +90,9 @@ test('homepage exposes canonical person identity and ProfilePage schema', async 
       'Philopater Nabil (Philo)',
       'PHILOZZ',
       'فيلوبتير نبيل',
+      'فيلوباتير نبيل',
+      'مهندس فيلوبتير نبيل',
+      'مهندس فيلوباتير نبيل',
     ])
   );
   expect(person.sameAs).toEqual(

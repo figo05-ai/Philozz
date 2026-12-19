@@ -135,6 +135,7 @@ export function getPersonAndWebSiteJsonLd(
         hasOccupation: {
           '@type': 'Occupation',
           name: role,
+          alternateName: 'مهندس برمجيات متكامل',
           occupationLocation: {
             '@type': 'City',
             name: locality,

@@ -10,7 +10,7 @@ export const PERSON_IDENTITY = {
   jobTitle: 'Full-Stack Software Engineer',
   title: 'Philopater Nabil (PHILOZZ) — Full-Stack Software Engineer',
   description:
-    'Official portfolio and engineering journal of Philopater Nabil (also known as Felopater Nabil / PHILOZZ), a Backend-focused Full-Stack Software Engineer specializing in Laravel, PHP, system architecture, database optimization, and high-concurrency queue topologies.',
+    'Official portfolio and engineering journal of Philopater Nabil (also known as Felopater Nabil / PHILOZZ), a Backend-focused Full-Stack Software Engineer specializing in Laravel, PHP, system architecture, database optimization, and high-concurrency queue topologies. مهندس برمجيات متكامل — فيلوبتير نبيل.',
   alternateNames: [
     'Felopater Nabil',
     'Philopater Nabil (Philo)',
@@ -20,6 +20,11 @@ export const PERSON_IDENTITY = {
     'فيلوبتير نبيل',
     'فيلوباتير نبيل',
     'فيلوبتير ألكسندر',
+    'فيلوباتير ألكسندر',
+    'مهندس فيلوبتير نبيل',
+    'مهندس فيلوباتير نبيل',
+    'مهندس فيلوبتير',
+    'مهندس فيلوباتير',
   ],
   knowsAbout: [
     'Backend Engineering',
@@ -32,6 +37,9 @@ export const PERSON_IDENTITY = {
     'RESTful API Architecture',
     'React & TypeScript',
     'Linux Systems',
+    'هندسة البرمجيات',
+    'تطوير الويب المتكامل',
+    'قواعد البيانات وأنظمة الخلفية',
   ],
   avatarUrl: 'https://www.philozz.com/images/felopater-portrait-thinking.jpg',
 } as const;

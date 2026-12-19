@@ -169,12 +169,16 @@ export const DEFAULT_SEO_CONFIG: SiteSeoConfigEntity = {
   siteTitle: 'Philopater Nabil (PHILOZZ) — Full-Stack Software Engineer',
   titleTemplate: '%s // Philopater Nabil (PHILOZZ)',
   defaultDescription:
-    'Official portfolio and engineering journal of Philopater Nabil (also known as Felopater Nabil / PHILOZZ), a Backend-focused Full-Stack Software Engineer specializing in Laravel, PHP, system architecture, database optimization, and high-concurrency queue topologies.',
+    'Official portfolio and engineering journal of Philopater Nabil (also known as Felopater Nabil / PHILOZZ), a Backend-focused Full-Stack Software Engineer specializing in Laravel, PHP, system architecture, database optimization, and high-concurrency queue topologies. مهندس برمجيات متكامل — فيلوبتير نبيل.',
   defaultKeywords: [
     'Philopater Nabil',
     'Felopater Nabil',
     'PHILOZZ',
+    'مهندس فيلوبتير نبيل',
+    'مهندس فيلوباتير نبيل',
+    'مهندس برمجيات متكامل',
     'فيلوبتير نبيل',
+    'فيلوباتير نبيل',
     'Backend Engineer',
     'System Design',
     'Software Architecture',
@@ -194,7 +198,7 @@ export const DEFAULT_SEO_CONFIG: SiteSeoConfigEntity = {
   homepage: {
     title: 'Philopater Nabil (PHILOZZ) — Full-Stack Software Engineer',
     description:
-      'Official portfolio and engineering journal of Philopater Nabil (also known as Felopater Nabil / PHILOZZ), a Backend-focused Full-Stack Software Engineer specializing in Laravel, PHP, system architecture, database optimization, and high-concurrency queue topologies.',
+      'Official portfolio and engineering journal of Philopater Nabil (also known as Felopater Nabil / PHILOZZ), a Backend-focused Full-Stack Software Engineer specializing in Laravel, PHP, system architecture, database optimization, and high-concurrency queue topologies. مهندس برمجيات متكامل — فيلوبتير نبيل.',
     ogImageUrl: '/images/philozz-og-1200x630.jpg',
   },
   projectsArchive: {

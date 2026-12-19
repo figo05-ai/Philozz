@@ -267,8 +267,8 @@ export function FinaleScene({ config, brand }: FinaleSceneProps = {}) {
               {footerTagline}
             </div>
             <p lang="ar" dir="rtl" className="footer-arabic-identity">
-              <strong>فيلوبتير نبيل</strong> — مهندس برمجيات متكامل متخصص في Laravel وPHP
-              وبناء أنظمة الخلفية القابلة للتوسع.
+              <strong>فيلوبتير نبيل</strong> (فيلوباتير نبيل) — مهندس برمجيات متكامل
+              Full-Stack متخصص في Laravel وPHP وبناء أنظمة الخلفية القابلة للتوسع.
             </p>
           </div>
 
