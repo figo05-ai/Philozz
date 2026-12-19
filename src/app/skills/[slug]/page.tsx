@@ -41,8 +41,9 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     };
   }
 
-  const title = `${tech.name} // Engineering Profile & Capabilities — PHILOZZ`;
-  const description = `${tech.description} Practical engineering capabilities, architectural topologies, and verified production systems by Felopater Nabil.`;
+  const title = `${tech.name} — Engineering Profile & Capabilities`;
+  const socialTitle = `${title} // ${SITE_CONFIG.developerName} (${SITE_CONFIG.name})`;
+  const description = `${tech.description} Practical engineering capabilities, architectural topologies, and verified production systems by Philopater Nabil.`;
 
   return {
     title,
@@ -53,13 +54,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
     openGraph: {
       type: 'article',
       url: `${SITE_CONFIG.url}/skills/${tech.id}`,
-      title,
+      title: socialTitle,
       description,
       siteName: SITE_CONFIG.name,
     },
     twitter: {
       card: 'summary_large_image',
-      title,
+      title: socialTitle,
       description,
     },
   };

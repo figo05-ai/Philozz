@@ -2,6 +2,7 @@ import type { Metadata } from 'next';
 import React, { Suspense } from 'react';
 import { ProjectsArchiveView } from '@/components/ProjectsArchiveView';
 import { getBreadcrumbJsonLd, SITE_CONFIG } from '@/lib/seoData';
+import { ensureIdentityInTitle, getIdentityDescription } from '@/lib/identity';
 
 import { projectRepository } from '@/cms/repositories';
 import { getCachedSeoConfig } from '@/cms/cache/requestCache';
@@ -10,14 +11,15 @@ export async function generateMetadata(): Promise<Metadata> {
   const seoConfig = await getCachedSeoConfig();
   const proj = seoConfig.projectsArchive;
 
-  const title = proj?.title || 'Selected Engineering Projects';
-  const description =
+  const title = ensureIdentityInTitle(proj?.title || 'Selected Engineering Projects');
+  const description = getIdentityDescription(
     proj?.description ||
-    'A collection of verified production software systems, backend architectures, high-concurrency queue platforms, and database designs engineered by Felopater Nabil (PHILOZZ).';
+      'A collection of verified production software systems, backend architectures, high-concurrency queue platforms, and database designs engineered by Philopater Nabil (PHILOZZ).'
+  );
   const ogImage = proj?.ogImageUrl || seoConfig.defaultOgImage || '/images/philozz-og-1200x630.jpg';
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: {
       canonical: '/projects',
@@ -27,20 +29,20 @@ export async function generateMetadata(): Promise<Metadata> {
       locale: seoConfig.locale || SITE_CONFIG.locale,
       url: `${SITE_CONFIG.url}/projects`,
       siteName: SITE_CONFIG.name,
-      title: `${title} // ${SITE_CONFIG.name}`,
+      title,
       description,
       images: [
         {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `${title} // ${SITE_CONFIG.name}`,
+          alt: title,
         },
       ],
     },
     twitter: {
       card: seoConfig.twitterCard || 'summary_large_image',
-      title: `${title} // ${SITE_CONFIG.name}`,
+      title,
       description,
       images: [ogImage],
     },

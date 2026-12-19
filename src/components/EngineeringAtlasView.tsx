@@ -58,7 +58,7 @@ export function EngineeringAtlasView({
   projects,
   notes,
   brandName = 'PHILOZZ',
-  developerName = 'Felopater Nabil',
+  developerName = 'Philopater Nabil',
 }: EngineeringAtlasViewProps) {
   const router = useRouter();
   const searchParams = useSearchParams();

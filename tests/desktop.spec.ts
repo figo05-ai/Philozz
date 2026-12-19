@@ -57,6 +57,58 @@ test('desktop fast-scroll bounce restores hero and keeps project cards intact', 
   }
 });
 
+test('homepage exposes canonical person identity and ProfilePage schema', async ({ request }) => {
+  const response = await request.get('/?gateway=off');
+  expect(response.status()).toBe(200);
+  const html = await response.text();
+
+  expect(html).toContain('<title>Philopater Nabil (PHILOZZ) — Full-Stack Software Engineer</title>');
+  expect(html).toContain('also known as Felopater Nabil / PHILOZZ');
+  expect(html).toContain('فيلوبتير نبيل');
+  expect(html).toContain('rel="me noopener noreferrer"');
+
+  const jsonLdBlocks = Array.from(
+    html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)
+  ).map((match) => JSON.parse(match[1]));
+
+  const entities = jsonLdBlocks.flatMap((block) =>
+    Array.isArray(block['@graph']) ? block['@graph'] : [block]
+  );
+
+  const person = entities.find(
+    (entity) => entity['@type'] === 'Person' && entity['@id'] === 'https://www.philozz.com/#person'
+  );
+  expect(person).toBeTruthy();
+  expect(person.name).toBe('Philopater Nabil');
+  expect(person.givenName).toBe('Philopater');
+  expect(person.familyName).toBe('Nabil');
+  expect(person.alternateName).toEqual(
+    expect.arrayContaining([
+      'Felopater Nabil',
+      'Philopater Nabil (Philo)',
+      'PHILOZZ',
+      'فيلوبتير نبيل',
+    ])
+  );
+  expect(person.sameAs).toEqual(
+    expect.arrayContaining([
+      'https://github.com/figo05-ai',
+      'https://linkedin.com/in/felopter-alexandir',
+    ])
+  );
+
+  const website = entities.find((entity) => entity['@type'] === 'WebSite');
+  expect(website.inLanguage).toEqual(expect.arrayContaining(['en-US', 'ar']));
+
+  const profilePage = entities.find((entity) => entity['@type'] === 'ProfilePage');
+  expect(profilePage?.mainEntity?.['@id']).toBe('https://www.philozz.com/#person');
+
+  for (const route of ['/projects', '/blog', '/skills']) {
+    const routeHtml = await (await request.get(route)).text();
+    expect(routeHtml).toMatch(/<title>Philopater Nabil \(PHILOZZ\) —/);
+  }
+});
+
 test('sitemap and OG image use the canonical production domain', async ({ request }) => {
   const sitemap = await request.get('/sitemap.xml');
   const body = await sitemap.text();

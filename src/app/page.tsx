@@ -10,15 +10,25 @@ import {
   getCachedSeoConfig,
   getCachedTechnologies,
 } from '@/cms/cache/requestCache';
-import { SITE_CONFIG } from '@/lib/seoData';
+import { SITE_CONFIG, getProfilePageJsonLd } from '@/lib/seoData';
+import {
+  PERSON_IDENTITY,
+  ensureIdentityInTitle,
+  getIdentityDescription,
+} from '@/lib/identity';
 import { HomePageClient } from '@/components/HomePageClient';
 
 export async function generateMetadata(): Promise<Metadata> {
   const seoConfig = await getCachedSeoConfig();
   const hp = seoConfig.homepage;
 
-  const title = hp?.title || seoConfig.siteTitle;
-  const description = hp?.description || seoConfig.defaultDescription;
+  const title = ensureIdentityInTitle(
+    hp?.title || seoConfig.siteTitle,
+    PERSON_IDENTITY.title
+  );
+  const description = getIdentityDescription(
+    hp?.description || seoConfig.defaultDescription
+  );
   const ogImage = hp?.ogImageUrl || seoConfig.defaultOgImage || '/images/philozz-og-1200x630.jpg';
 
   return {
@@ -53,6 +63,7 @@ export default async function HomePage() {
   const [
     homepageConfig,
     brandInfo,
+    seoConfig,
     technologies,
     orbitSlots,
     expertiseAreas,
@@ -61,12 +72,15 @@ export default async function HomePage() {
   ] = await Promise.all([
     getCachedHomepageConfig(),
     getCachedBrandInfo(),
+    getCachedSeoConfig(),
     getCachedTechnologies(),
     getCachedOrbitSlots(),
     getCachedExpertiseAreas(),
     getCachedPublishedProjects(),
     getCachedPublishedArticles(),
   ]);
+
+  const profilePageJsonLd = getProfilePageJsonLd(brandInfo, seoConfig);
 
   // Featured homepage projects: prefer explicitly marked featured projects sorted by featuredOrder,
   // falling back to first 3 published projects.
@@ -81,15 +95,21 @@ export default async function HomePage() {
   const featuredArticles = explicitFeaturedNotes.length > 0 ? explicitFeaturedNotes : publishedArticles.slice(0, 4);
 
   return (
-    <HomePageClient
-      homepageConfig={homepageConfig}
-      brandInfo={brandInfo}
-      technologies={technologies}
-      orbitSlots={orbitSlots}
-      expertiseAreas={expertiseAreas}
-      featuredProjects={featuredProjects}
-      featuredArticles={featuredArticles}
-    />
+    <>
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(profilePageJsonLd) }}
+      />
+      <HomePageClient
+        homepageConfig={homepageConfig}
+        brandInfo={brandInfo}
+        technologies={technologies}
+        orbitSlots={orbitSlots}
+        expertiseAreas={expertiseAreas}
+        featuredProjects={featuredProjects}
+        featuredArticles={featuredArticles}
+      />
+    </>
   );
 }
 

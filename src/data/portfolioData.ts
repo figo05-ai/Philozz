@@ -2,7 +2,7 @@ import { ProjectItem, NoteItem, ExpertiseArea, CompactProjectMeta, BlogCategoryF
 
 export const BRAND_INFO = {
   name: 'PHILOZZ',
-  developerName: 'Philopater Nabil (Philo)',
+  developerName: 'Philopater Nabil',
   role: 'Full-Stack Software Engineer',
   specialization: 'Backend Engineering, System Architecture, Databases & Queues',
   tagline: 'Full-Stack Engineer. Backend at Heart.',

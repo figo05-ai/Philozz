@@ -33,36 +33,62 @@ import {
   rollbackSeoConfigAction,
 } from '@/app/admin/seo/actions';
 import { MediaField } from './MediaField';
+import {
+  PERSON_IDENTITY,
+  canonicalPersonName,
+  ensureIdentityInTitle,
+  getIdentityDescription,
+} from '@/lib/identity';
 
 const CANONICAL_ORIGIN = 'https://www.philozz.com';
 
 function computeJsonLdPreview(brand: BrandInfoEntity, seo: SiteSeoConfigEntity) {
   const locality = brand.location ? brand.location.split(',')[0].trim() : 'Alexandria';
+  const alternateNames = Array.from(
+    new Set(
+      [
+        ...PERSON_IDENTITY.alternateNames,
+        canonicalPersonName(brand.developerName),
+        brand.name,
+      ].filter(
+        (name): name is string =>
+          Boolean(name) && name !== PERSON_IDENTITY.primaryName
+      )
+    )
+  );
+
   return {
     '@context': 'https://schema.org',
     '@graph': [
       {
         '@type': 'Person',
         '@id': `${CANONICAL_ORIGIN}/#person`,
-        name: brand.developerName,
-        alternateName: brand.name,
+        name: PERSON_IDENTITY.primaryName,
+        givenName: PERSON_IDENTITY.givenName,
+        familyName: PERSON_IDENTITY.familyName,
+        alternateName: alternateNames,
         jobTitle: brand.role,
-        description: seo.defaultDescription || brand.statement,
+        description: getIdentityDescription(seo.defaultDescription || brand.statement),
         url: CANONICAL_ORIGIN,
-        image: `${CANONICAL_ORIGIN}/images/felopater-portrait-thinking.jpg`,
+        mainEntityOfPage: `${CANONICAL_ORIGIN}/`,
+        image: {
+          '@type': 'ImageObject',
+          '@id': `${CANONICAL_ORIGIN}/#portrait`,
+          url: PERSON_IDENTITY.avatarUrl,
+          caption: `${PERSON_IDENTITY.primaryName} — ${brand.role}`,
+        },
+        email: brand.email,
         sameAs: [brand.github, brand.linkedin, brand.facebook].filter(Boolean),
-        knowsAbout: [
-          'Backend Engineering',
-          'Laravel',
-          'PHP',
-          'MySQL Database Optimization',
-          'Redis Queues & Horizon',
-          'System Design',
-          'Docker & Containerization',
-          'RESTful API Architecture',
-          'React & TypeScript',
-          'Linux Systems',
-        ],
+        knowsAbout: [...PERSON_IDENTITY.knowsAbout],
+        hasOccupation: {
+          '@type': 'Occupation',
+          name: brand.role,
+          occupationLocation: {
+            '@type': 'City',
+            name: locality,
+          },
+          skills: PERSON_IDENTITY.knowsAbout.join(', '),
+        },
         address: {
           '@type': 'PostalAddress',
           addressLocality: locality,
@@ -74,11 +100,16 @@ function computeJsonLdPreview(brand: BrandInfoEntity, seo: SiteSeoConfigEntity) 
         '@id': `${CANONICAL_ORIGIN}/#website`,
         url: CANONICAL_ORIGIN,
         name: brand.name,
-        description: seo.defaultDescription,
+        alternateName: [
+          `${PERSON_IDENTITY.primaryName} Portfolio`,
+          `${brand.name} Portfolio`,
+          brand.name,
+        ],
+        description: getIdentityDescription(seo.defaultDescription || brand.statement),
         publisher: {
           '@id': `${CANONICAL_ORIGIN}/#person`,
         },
-        inLanguage: 'en-US',
+        inLanguage: ['en-US', 'ar'],
       },
     ],
   };
@@ -234,7 +265,7 @@ export function SeoStudioView({
   const getActivePreviewData = () => {
     if (previewRoute === 'home') {
       return {
-        title: config.homepage?.title || config.siteTitle,
+        title: ensureIdentityInTitle(config.homepage?.title || config.siteTitle),
         description: config.homepage?.description || config.defaultDescription,
         url: `${CANONICAL_ORIGIN}/`,
         displayUrl: 'philozz.com',

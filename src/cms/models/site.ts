@@ -6,7 +6,7 @@
 export interface BrandInfoEntity {
   id: 'brand_info';
   name: string; // 'PHILOZZ'
-  developerName: string; // 'Felopater Nabil'
+  developerName: string; // 'Philopater Nabil'
   role: string; // 'Full-Stack Software Engineer'
   specialization: string;
   tagline: string;
@@ -166,11 +166,15 @@ export const DEFAULT_SEO_CONFIG: SiteSeoConfigEntity = {
   id: 'seo_config',
   status: 'published',
   version: 1,
-  siteTitle: 'PHILOZZ // Full-Stack Software Engineer',
-  titleTemplate: '%s // PHILOZZ',
+  siteTitle: 'Philopater Nabil (PHILOZZ) — Full-Stack Software Engineer',
+  titleTemplate: '%s // Philopater Nabil (PHILOZZ)',
   defaultDescription:
-    'Portfolio and Engineering Journal of Felopater Nabil (PHILOZZ), a Backend-focused Full-Stack Software Engineer specializing in Laravel, system architecture, database optimization, and high-concurrency queue topologies.',
+    'Official portfolio and engineering journal of Philopater Nabil (also known as Felopater Nabil / PHILOZZ), a Backend-focused Full-Stack Software Engineer specializing in Laravel, PHP, system architecture, database optimization, and high-concurrency queue topologies.',
   defaultKeywords: [
+    'Philopater Nabil',
+    'Felopater Nabil',
+    'PHILOZZ',
+    'فيلوبتير نبيل',
     'Backend Engineer',
     'System Design',
     'Software Architecture',
@@ -188,21 +192,21 @@ export const DEFAULT_SEO_CONFIG: SiteSeoConfigEntity = {
   twitterCreator: '@philozz',
   locale: 'en_US',
   homepage: {
-    title: 'PHILOZZ // Full-Stack Software Engineer',
+    title: 'Philopater Nabil (PHILOZZ) — Full-Stack Software Engineer',
     description:
-      'Portfolio and Engineering Journal of Felopater Nabil (PHILOZZ), a Backend-focused Full-Stack Software Engineer specializing in Laravel, system architecture, database optimization, and high-concurrency queue topologies.',
+      'Official portfolio and engineering journal of Philopater Nabil (also known as Felopater Nabil / PHILOZZ), a Backend-focused Full-Stack Software Engineer specializing in Laravel, PHP, system architecture, database optimization, and high-concurrency queue topologies.',
     ogImageUrl: '/images/philozz-og-1200x630.jpg',
   },
   projectsArchive: {
     title: 'Selected Engineering Projects',
     description:
-      'A collection of verified production software systems, backend architectures, high-concurrency queue platforms, and database designs engineered by Felopater Nabil (PHILOZZ).',
+      'A collection of verified production software systems, backend architectures, high-concurrency queue platforms, and database designs engineered by Philopater Nabil (PHILOZZ).',
     ogImageUrl: '/images/philozz-og-1200x630.jpg',
   },
   blogArchive: {
     title: 'Engineering Journal & Technical Notes',
     description:
-      'Engineering notes, architectural postmortems, database query optimizations, and backend best practices written by Felopater Nabil (PHILOZZ).',
+      'Engineering notes, architectural postmortems, database query optimizations, and backend best practices written by Philopater Nabil (PHILOZZ).',
     ogImageUrl: '/images/philozz-og-1200x630.jpg',
   },
   allowIndexing: true,

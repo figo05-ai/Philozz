@@ -10,6 +10,7 @@ import {
   getCachedTechnologies,
 } from '@/cms/cache/requestCache';
 import { SITE_CONFIG, getBreadcrumbJsonLd } from '@/lib/seoData';
+import { ensureIdentityInTitle } from '@/lib/identity';
 import { NOTES } from '@/data/portfolioData';
 import { NoteItem } from '@/types';
 import { ArticleEntity } from '@/cms/models/article';
@@ -17,13 +18,13 @@ import { ArticleEntity } from '@/cms/models/article';
 export async function generateMetadata(): Promise<Metadata> {
   const seoConfig = await getCachedSeoConfig();
 
-  const title = 'Engineering Atlas — Knowledge Architecture';
+  const title = ensureIdentityInTitle('Engineering Atlas & Knowledge Architecture');
   const description =
-    'A living map of the technologies I use, the systems I build, and the knowledge I continue to explore. Curated technical capabilities, disciplines, and architectural topologies.';
+    'Philopater Nabil (PHILOZZ) — a living map of the technologies, systems, capabilities, disciplines, and architectural topologies behind his backend-focused Full-Stack engineering work.';
   const ogImage = seoConfig.defaultOgImage || '/images/philozz-og-1200x630.jpg';
 
   return {
-    title,
+    title: { absolute: title },
     description,
     alternates: {
       canonical: '/skills',
@@ -40,7 +41,7 @@ export async function generateMetadata(): Promise<Metadata> {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `${title} // ${SITE_CONFIG.name}`,
+          alt: title,
         },
       ],
     },
@@ -124,7 +125,7 @@ export default async function SkillsAtlasPage() {
           projects={publishedProjects}
           notes={combinedNotes}
           brandName={brand?.name || 'PHILOZZ'}
-          developerName={brand?.developerName || 'Felopater Nabil'}
+          developerName={brand?.developerName || 'Philopater Nabil'}
         />
       </Suspense>
     </>

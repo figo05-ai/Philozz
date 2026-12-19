@@ -18,7 +18,7 @@ export function AboutScene({ isTransitionStage = false, config, brand }: AboutSc
   const brandName = brand?.name || BRAND_INFO.name;
   const paragraph1 =
     config?.narrativeParagraph1 ||
-    "I'm Philopater Nabil (Philo), a backend-focused Full-Stack Software Engineer specializing in PHP and Laravel. I build APIs, database-driven applications, and reliable backend workflows that turn complex requirements into practical software.";
+    "I'm Philopater Nabil (PHILOZZ), a backend-focused Full-Stack Software Engineer specializing in PHP and Laravel. I build APIs, database-driven applications, and reliable backend workflows that turn complex requirements into practical software.";
   const paragraph2 =
     config?.narrativeParagraph2 ||
     'My work spans RESTful API design, database optimization, Redis caching, background jobs, and clean application architecture. I enjoy solving engineering problems, exploring better approaches, and building systems that are easier to maintain and evolve.';
@@ -115,13 +115,13 @@ export function AboutScene({ isTransitionStage = false, config, brand }: AboutSc
           </div>
 
           {/* Right Column: Semantic Visual Storytelling Composition */}
-          <div className="mosaic-grid about-anim-mosaic" aria-label="Editorial Visuals of Felopater Nabil">
+          <div className="mosaic-grid about-anim-mosaic" aria-label="Editorial Visuals of Philopater Nabil">
             {/* 1. THINKING — The Mind Behind the Code (Authentic Portrait) */}
             <div className="mosaic-card comp-card-portrait">
               <div className="comp-card-inner">
                 <Image
                   src={thinkingCard?.imageUrl || PHOTO_ASSETS.portraitThinking}
-                  alt={thinkingCard?.imageAlt || `${brand?.developerName || 'Felopater Nabil'} — The Mind Behind the Code`}
+                  alt={thinkingCard?.imageAlt || `${brand?.developerName || 'Philopater Nabil'} — The Mind Behind the Code`}
                   fill
                   sizes="(max-width: 960px) 100vw, 360px"
                   style={{ objectFit: 'cover', objectPosition: 'center 15%' }}

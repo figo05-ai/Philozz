@@ -35,6 +35,12 @@ const caveat = Caveat({
 });
 
 import { getPersonAndWebSiteJsonLd, SITE_CONFIG } from '@/lib/seoData';
+import {
+  PERSON_IDENTITY,
+  canonicalPersonName,
+  ensureIdentityInTitle,
+  getIdentityDescription,
+} from '@/lib/identity';
 import { getCachedBrandInfo, getCachedSeoConfig } from '@/cms/cache/requestCache';
 
 export const viewport: Viewport = {
@@ -49,13 +55,29 @@ export async function generateMetadata(): Promise<Metadata> {
     getCachedBrandInfo(),
   ]);
 
-  const siteTitle = seoConfig.siteTitle || `${brandInfo.name || SITE_CONFIG.name} // ${brandInfo.role || SITE_CONFIG.role}`;
-  const titleTemplate = seoConfig.titleTemplate || `%s // ${brandInfo.name || SITE_CONFIG.name}`;
-  const description = seoConfig.defaultDescription || SITE_CONFIG.description;
-  const ogImage = seoConfig.defaultOgImage || '/images/philozz-og-1200x630.jpg';
-  const authorName = brandInfo.developerName || SITE_CONFIG.developerName;
   const brandName = brandInfo.name || SITE_CONFIG.name;
   const roleName = brandInfo.role || SITE_CONFIG.role;
+  const siteTitle = ensureIdentityInTitle(
+    seoConfig.siteTitle || `${brandName} // ${roleName}`,
+    PERSON_IDENTITY.title
+  );
+  const configuredTitleTemplate = seoConfig.titleTemplate?.trim();
+  const titleTemplate =
+    !configuredTitleTemplate || !/\b(?:philopater|felopater)\b/i.test(configuredTitleTemplate)
+      ? `%s // ${PERSON_IDENTITY.primaryName} (${brandName})`
+      : configuredTitleTemplate;
+  const description = getIdentityDescription(
+    seoConfig.defaultDescription || SITE_CONFIG.description
+  );
+  const ogImage = seoConfig.defaultOgImage || '/images/philozz-og-1200x630.jpg';
+  const authorName = canonicalPersonName(brandInfo.developerName || SITE_CONFIG.developerName);
+  const keywords = Array.from(
+    new Set([
+      PERSON_IDENTITY.primaryName,
+      ...PERSON_IDENTITY.alternateNames,
+      ...(seoConfig.defaultKeywords || []),
+    ])
+  );
 
   return {
     metadataBase: new URL(SITE_CONFIG.url),
@@ -64,22 +86,10 @@ export async function generateMetadata(): Promise<Metadata> {
       template: titleTemplate,
     },
     description,
-    keywords: seoConfig.defaultKeywords || [
-      'Backend Engineer',
-      'System Design',
-      'Software Architecture',
-      'Laravel',
-      'PostgreSQL',
-      'MySQL',
-      'Redis Queues',
-      'React',
-      'TypeScript',
-      'Docker',
-      'PHP 8.3',
-    ],
+    keywords,
     authors: [{ name: authorName, url: SITE_CONFIG.url }],
-    creator: brandName,
-    publisher: brandName,
+    creator: authorName,
+    publisher: authorName,
     alternates: {
       canonical: '/',
     },

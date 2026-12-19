@@ -106,7 +106,7 @@ export class LocalSiteContentRepository implements ISiteContentRepository {
         sectionTag: 'ABOUT ME',
         titlePrefix: 'The Engineer',
         narrativeParagraph1:
-          "I'm Philopater Nabil (Philo), a backend-focused Full-Stack Software Engineer specializing in PHP and Laravel. I build APIs, database-driven applications, and reliable backend workflows that turn complex requirements into practical software.",
+          "I'm Philopater Nabil (PHILOZZ), a backend-focused Full-Stack Software Engineer specializing in PHP and Laravel. I build APIs, database-driven applications, and reliable backend workflows that turn complex requirements into practical software.",
         narrativeParagraph2:
           'My work spans RESTful API design, database optimization, Redis caching, background jobs, and clean application architecture. I enjoy solving engineering problems, exploring better approaches, and building systems that are easier to maintain and evolve.',
         badges: [
@@ -123,7 +123,7 @@ export class LocalSiteContentRepository implements ISiteContentRepository {
             title: 'The Mind Behind the Code',
             subtitle: 'Problem-solving, architecture decisions, and analytical reasoning.',
             imageUrl: PHOTO_ASSETS.portraitThinking,
-            imageAlt: 'Felopater Nabil — The Mind Behind the Code',
+            imageAlt: 'Philopater Nabil — The Mind Behind the Code',
           },
           {
             id: 'building',

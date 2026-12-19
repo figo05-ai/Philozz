@@ -144,7 +144,7 @@ export function FinaleScene({ config, brand }: FinaleSceneProps = {}) {
               <a
                 href={linkedin}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="contact-link-pill"
                 aria-label="LinkedIn Profile"
               >
@@ -155,7 +155,7 @@ export function FinaleScene({ config, brand }: FinaleSceneProps = {}) {
               <a
                 href={github}
                 target="_blank"
-                rel="noopener noreferrer"
+                rel="me noopener noreferrer"
                 className="contact-link-pill"
                 aria-label="GitHub Profile"
               >
@@ -167,7 +167,7 @@ export function FinaleScene({ config, brand }: FinaleSceneProps = {}) {
                 <a
                   href={facebook}
                   target="_blank"
-                  rel="noopener noreferrer"
+                  rel="me noopener noreferrer"
                   className="contact-link-pill"
                   aria-label="Facebook Profile"
                 >
@@ -266,6 +266,10 @@ export function FinaleScene({ config, brand }: FinaleSceneProps = {}) {
             <div style={{ fontFamily: 'var(--font-mono)', fontSize: '0.84rem', color: '#D6D6E2' }}>
               {footerTagline}
             </div>
+            <p lang="ar" dir="rtl" className="footer-arabic-identity">
+              <strong>فيلوبتير نبيل</strong> — مهندس برمجيات متكامل متخصص في Laravel وPHP
+              وبناء أنظمة الخلفية القابلة للتوسع.
+            </p>
           </div>
 
           <div style={{ display: 'flex', alignItems: 'center', gap: '1.5rem', flexWrap: 'wrap' }}>

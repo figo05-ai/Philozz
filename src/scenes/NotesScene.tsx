@@ -65,7 +65,7 @@ export function NotesScene({ featuredArticles: propsArticles }: NotesSceneProps 
             <div className="journal-author-avatar-wrap">
               <Image
                 src={PHOTO_ASSETS.portraitSitting}
-                alt="Felopater Nabil — Engineer at Work"
+                alt="Philopater Nabil — Engineer at Work"
                 width={52}
                 height={52}
                 loading="lazy"

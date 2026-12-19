@@ -484,7 +484,7 @@ export function HeroScene({ config, brand, aboutConfig }: HeroSceneProps = {}) {
           <div ref={bgInnerRef} className="hero-cinematic-bg-inner">
             <Image
               src={heroImageUrl}
-              alt={`${brand?.developerName || 'Felopater Nabil'} — Full-Stack Software Engineer seated at executive desk`}
+              alt={`${brand?.developerName || 'Philopater Nabil'} — Full-Stack Software Engineer seated at executive desk`}
               fill
               priority
               fetchPriority="high"
@@ -575,7 +575,7 @@ export function HeroScene({ config, brand, aboutConfig }: HeroSceneProps = {}) {
               <div ref={mobileFrameRef} className="hero-mobile-visual-frame" aria-hidden="true">
                 <Image
                   src={heroImageUrl}
-                  alt={`${brand?.developerName || 'Felopater Nabil'} seated at executive desk with laptop`}
+                  alt={`${brand?.developerName || 'Philopater Nabil'} seated at executive desk with laptop`}
                   fill
                   priority
                   fetchPriority="high"
@@ -605,7 +605,7 @@ export function HeroScene({ config, brand, aboutConfig }: HeroSceneProps = {}) {
                 <a
                   href={secondaryCtaHref}
                   className="btn-outline-gold hero-btn-secondary"
-                  aria-label={`${secondaryCtaLabel} — Contact ${brand?.developerName || 'Felopater Nabil'}`}
+                  aria-label={`${secondaryCtaLabel} — Contact ${brand?.developerName || 'Philopater Nabil'}`}
                 >
                   <MessageSquare size={16} style={{ color: 'var(--color-gold-light)' }} />
                   <span>{secondaryCtaLabel}</span>

@@ -47,20 +47,20 @@ export async function generateMetadata({
       locale: SITE_CONFIG.locale,
       url: `${SITE_CONFIG.url}${canonicalUrl}`,
       siteName: SITE_CONFIG.name,
-      title: `${project.title} — Case Study // ${SITE_CONFIG.name}`,
+      title: `${project.title} — Case Study // ${SITE_CONFIG.developerName} (${SITE_CONFIG.name})`,
       description,
       images: [
         {
           url: ogImage,
           width: 1200,
           height: 630,
-          alt: `${project.title} — Engineering Case Study`,
+          alt: `${project.title} — Engineering Case Study by ${SITE_CONFIG.developerName}`,
         },
       ],
     },
     twitter: {
       card: 'summary_large_image',
-      title: `${project.title} — Case Study // ${SITE_CONFIG.name}`,
+      title: `${project.title} — Case Study // ${SITE_CONFIG.developerName} (${SITE_CONFIG.name})`,
       description,
       images: [ogImage],
     },

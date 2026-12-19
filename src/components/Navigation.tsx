@@ -133,7 +133,7 @@ export function Navigation({ brand }: NavigationProps = {}) {
               target="_blank"
               rel="noopener noreferrer"
               className="nav-resume-btn"
-              aria-label={`Download ${brand?.developerName || 'Felopater Nabil'} Resume`}
+              aria-label={`Download ${brand?.developerName || 'Philopater Nabil'} Resume`}
             >
               <span>Resume</span>
               <Download size={15} />

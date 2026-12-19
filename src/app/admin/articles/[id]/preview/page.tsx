@@ -317,7 +317,7 @@ export default async function AdminArticlePreviewPage({
             <div style={{ width: '64px', height: '64px', borderRadius: '50%', overflow: 'hidden', border: '2px solid var(--color-gold)', position: 'relative', flexShrink: 0 }}>
               <Image
                 src={PHOTO_ASSETS.portraitThinking}
-                alt="Felopater Nabil"
+                alt="Philopater Nabil"
                 fill
                 style={{ objectFit: 'cover' }}
               />

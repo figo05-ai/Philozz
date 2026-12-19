@@ -5,15 +5,20 @@ import { ProjectEntity } from '@/cms/models/project';
 import { ArticleEntity } from '@/cms/models/article';
 import { projectRepository, articleRepository, siteContentRepository } from '@/cms/repositories';
 import { BrandInfoEntity, SiteSeoConfigEntity } from '@/cms/models/site';
+import {
+  PERSON_IDENTITY,
+  canonicalPersonName,
+  ensureIdentityInTitle,
+  getIdentityDescription,
+} from '@/lib/identity';
 
 export const SITE_CONFIG = {
   name: BRAND_INFO.name, // 'PHILOZZ'
-  developerName: BRAND_INFO.developerName, // 'Felopater Nabil'
+  developerName: PERSON_IDENTITY.primaryName,
   role: BRAND_INFO.role, // 'Full-Stack Software Engineer'
   tagline: BRAND_INFO.tagline, // 'Full-Stack Engineer. Backend at Heart.'
   url: 'https://www.philozz.com',
-  description:
-    'Portfolio and Engineering Journal of Philopater Nabil (PHILOZZ), a Backend-focused Full-Stack Software Engineer specializing in Laravel, system architecture, database optimization, and high-concurrency queue topologies.',
+  description: PERSON_IDENTITY.description,
   ogImage: 'https://www.philozz.com/images/philozz-og-1200x630.jpg',
   locale: 'en_US',
   github: BRAND_INFO.github,
@@ -79,14 +84,30 @@ export function getPersonAndWebSiteJsonLd(
   brandInfo?: BrandInfoEntity,
   seoConfig?: SiteSeoConfigEntity
 ) {
-  const devName = brandInfo?.developerName || SITE_CONFIG.developerName;
+  const configuredName = brandInfo?.developerName || canonicalPersonName(BRAND_INFO.developerName);
   const brandName = brandInfo?.name || SITE_CONFIG.name;
   const role = brandInfo?.role || SITE_CONFIG.role;
-  const desc = seoConfig?.defaultDescription || brandInfo?.statement || SITE_CONFIG.description;
+  const desc = getIdentityDescription(
+    seoConfig?.defaultDescription || brandInfo?.statement
+  );
   const github = brandInfo?.github || SITE_CONFIG.github;
   const linkedin = brandInfo?.linkedin || SITE_CONFIG.linkedin;
   const facebook = brandInfo?.facebook || SITE_CONFIG.facebook;
+  const email = brandInfo?.email || SITE_CONFIG.email;
   const locality = brandInfo?.location ? brandInfo.location.split(',')[0].trim() : 'Alexandria';
+  const alternateNames = Array.from(
+    new Set(
+      [
+        ...PERSON_IDENTITY.alternateNames,
+        configuredName,
+        brandName,
+      ].filter(
+        (name): name is string =>
+          Boolean(name) && name !== PERSON_IDENTITY.primaryName
+      )
+    )
+  );
+  const sameAs = Array.from(new Set([github, linkedin, facebook].filter(Boolean)));
 
   return {
     '@context': 'https://schema.org',
@@ -94,25 +115,32 @@ export function getPersonAndWebSiteJsonLd(
       {
         '@type': 'Person',
         '@id': `${SITE_CONFIG.url}/#person`,
-        name: devName,
-        alternateName: brandName,
+        name: PERSON_IDENTITY.primaryName,
+        givenName: PERSON_IDENTITY.givenName,
+        familyName: PERSON_IDENTITY.familyName,
+        alternateName: alternateNames,
         jobTitle: role,
         description: desc,
         url: SITE_CONFIG.url,
-        image: `${SITE_CONFIG.url}/images/felopater-portrait-thinking.jpg`,
-        sameAs: [github, linkedin, facebook],
-        knowsAbout: [
-          'Backend Engineering',
-          'Laravel',
-          'PHP',
-          'MySQL Database Optimization',
-          'Redis Queues & Horizon',
-          'System Design',
-          'Docker & Containerization',
-          'RESTful API Architecture',
-          'React & TypeScript',
-          'Linux Systems',
-        ],
+        mainEntityOfPage: `${SITE_CONFIG.url}/`,
+        image: {
+          '@type': 'ImageObject',
+          '@id': `${SITE_CONFIG.url}/#portrait`,
+          url: PERSON_IDENTITY.avatarUrl,
+          caption: `${PERSON_IDENTITY.primaryName} — ${role}`,
+        },
+        email,
+        sameAs,
+        knowsAbout: [...PERSON_IDENTITY.knowsAbout],
+        hasOccupation: {
+          '@type': 'Occupation',
+          name: role,
+          occupationLocation: {
+            '@type': 'City',
+            name: locality,
+          },
+          skills: PERSON_IDENTITY.knowsAbout.join(', '),
+        },
         address: {
           '@type': 'PostalAddress',
           addressLocality: locality,
@@ -124,13 +152,51 @@ export function getPersonAndWebSiteJsonLd(
         '@id': `${SITE_CONFIG.url}/#website`,
         url: SITE_CONFIG.url,
         name: brandName,
+        alternateName: [
+          `${PERSON_IDENTITY.primaryName} Portfolio`,
+          `${brandName} Portfolio`,
+          brandName,
+        ],
         description: desc,
         publisher: {
           '@id': `${SITE_CONFIG.url}/#person`,
         },
-        inLanguage: 'en-US',
+        inLanguage: ['en-US', 'ar'],
       },
     ],
+  };
+}
+
+/**
+ * ProfilePage node for the homepage. Ties the page itself to the canonical
+ * Person entity declared in the root layout.
+ */
+export function getProfilePageJsonLd(
+  brandInfo?: BrandInfoEntity,
+  seoConfig?: SiteSeoConfigEntity
+) {
+  return {
+    '@context': 'https://schema.org',
+    '@type': 'ProfilePage',
+    '@id': `${SITE_CONFIG.url}/#profile-page`,
+    url: `${SITE_CONFIG.url}/`,
+    name: ensureIdentityInTitle(
+      seoConfig?.homepage?.title || seoConfig?.siteTitle,
+      PERSON_IDENTITY.title
+    ),
+    description: getIdentityDescription(
+      seoConfig?.homepage?.description || seoConfig?.defaultDescription
+    ),
+    inLanguage: 'en-US',
+    isPartOf: {
+      '@id': `${SITE_CONFIG.url}/#website`,
+    },
+    mainEntity: {
+      '@id': `${SITE_CONFIG.url}/#person`,
+    },
+    about: {
+      '@id': `${SITE_CONFIG.url}/#person`,
+    },
   };
 }
 
@@ -138,7 +204,6 @@ export function getPersonAndWebSiteJsonLd(
  * Generates Schema.org JSON-LD for an engineering Case Study.
  */
 export function getCaseStudyJsonLd(project: ProjectEntity | ProjectItem, brandInfo?: BrandInfoEntity) {
-  const devName = brandInfo?.developerName || SITE_CONFIG.developerName;
   const brandName = brandInfo?.name || SITE_CONFIG.name;
 
   return {
@@ -149,10 +214,14 @@ export function getCaseStudyJsonLd(project: ProjectEntity | ProjectItem, brandIn
     description: project.summary,
     url: `${SITE_CONFIG.url}/work/${project.slug}`,
     inLanguage: 'en-US',
+    isPartOf: {
+      '@id': `${SITE_CONFIG.url}/#website`,
+    },
     author: {
       '@type': 'Person',
-      name: devName,
-      alternateName: brandName,
+      '@id': `${SITE_CONFIG.url}/#person`,
+      name: PERSON_IDENTITY.primaryName,
+      alternateName: [brandName, ...PERSON_IDENTITY.alternateNames],
       url: SITE_CONFIG.url,
     },
     about: {
@@ -169,7 +238,6 @@ export function getCaseStudyJsonLd(project: ProjectEntity | ProjectItem, brandIn
  * Generates Schema.org JSON-LD for an Engineering Journal / Blog Note.
  */
 export function getNoteJsonLd(note: ArticleEntity | NoteItem, brandInfo?: BrandInfoEntity) {
-  const devName = brandInfo?.developerName || SITE_CONFIG.developerName;
   const brandName = brandInfo?.name || SITE_CONFIG.name;
   const publishedDate = parseIsoDate(note.date);
 
@@ -181,15 +249,20 @@ export function getNoteJsonLd(note: ArticleEntity | NoteItem, brandInfo?: BrandI
     description: note.abstract,
     url: `${SITE_CONFIG.url}/notes/${note.slug}`,
     inLanguage: 'en-US',
+    isPartOf: {
+      '@id': `${SITE_CONFIG.url}/#website`,
+    },
     author: {
       '@type': 'Person',
-      name: devName,
-      alternateName: brandName,
+      '@id': `${SITE_CONFIG.url}/#person`,
+      name: PERSON_IDENTITY.primaryName,
+      alternateName: [brandName, ...PERSON_IDENTITY.alternateNames],
       url: SITE_CONFIG.url,
     },
     publisher: {
       '@type': 'Person',
-      name: devName,
+      '@id': `${SITE_CONFIG.url}/#person`,
+      name: PERSON_IDENTITY.primaryName,
       url: SITE_CONFIG.url,
     },
     ...(publishedDate ? { datePublished: publishedDate } : {}),

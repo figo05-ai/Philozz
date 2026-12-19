@@ -5922,3 +5922,19 @@ html.gateway-dismissed .golden-gateway-v3-overlay {
   }
 }
 
+
+/* Bilingual identity line for Arabic name searches */
+.footer-arabic-identity {
+  margin-top: 0.55rem;
+  max-width: 34rem;
+  font-family: var(--font-sans), 'Tahoma', 'Arial', sans-serif;
+  font-size: 0.9rem;
+  line-height: 1.9;
+  color: var(--color-ivory-muted);
+  text-align: right;
+}
+
+.footer-arabic-identity strong {
+  color: var(--color-gold-light);
+  font-weight: 700;
+}

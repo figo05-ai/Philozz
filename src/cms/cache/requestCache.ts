@@ -1,5 +1,6 @@
 import { cache } from 'react';
 import { articleRepository, projectRepository, siteContentRepository } from '../repositories';
+import { canonicalPersonName } from '@/lib/identity';
 
 /**
  * Per-request memoization for public CMS reads.
@@ -7,7 +8,14 @@ import { articleRepository, projectRepository, siteContentRepository } from '../
  * prevents duplicate Firestore reads without leaking data across requests.
  */
 export const getCachedSeoConfig = cache(() => siteContentRepository.getSeoConfig());
-export const getCachedBrandInfo = cache(() => siteContentRepository.getBrandInfo());
+export const getCachedBrandInfo = cache(async () => {
+  const brand = await siteContentRepository.getBrandInfo();
+  return {
+    ...brand,
+    // Public display always uses the canonical spelling of the real name.
+    developerName: canonicalPersonName(brand.developerName),
+  };
+});
 export const getCachedHomepageConfig = cache(() => siteContentRepository.getHomepageConfig());
 export const getCachedTechnologies = cache(() => siteContentRepository.getTechnologies());
 export const getCachedOrbitSlots = cache(() => siteContentRepository.getOrbitSlots());
