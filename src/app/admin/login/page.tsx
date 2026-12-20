@@ -1,7 +1,5 @@
 import React from 'react';
 import type { Metadata } from 'next';
-import { redirect } from 'next/navigation';
-import { getAdminSession } from '@/lib/auth/requireAdminSession';
 import { AdminLoginForm } from '@/components/admin/AdminLoginForm';
 
 export const instant = false;
@@ -16,13 +14,9 @@ export const metadata: Metadata = {
   },
 };
 
-export default async function AdminLoginPage() {
-  // If already authenticated as an admin, redirect straight to /admin
-  const existingSession = await getAdminSession();
-  if (existingSession) {
-    redirect('/admin');
-  }
-
+export default function AdminLoginPage() {
+  // Keep the login shell static and request-free so it can never be served
+  // as an empty prerendered document. Authenticated users can go to /admin.
   return (
     <div
       style={{

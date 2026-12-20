@@ -12,6 +12,15 @@ test('admin login page renders the owner credentials form', async ({ page }) => 
   await expect(page.getByLabel('Password')).toBeVisible();
 });
 
+test('admin login HTML is server-rendered and never an empty shell', async ({ request }) => {
+  const response = await request.get('/admin/login');
+  expect(response.status()).toBe(200);
+  const html = await response.text();
+  expect(html.length).toBeGreaterThan(1000);
+  expect(html).toContain('Owner Email');
+  expect(html).toContain('Sign In to Admin');
+});
+
 test('session endpoint rejects a cross-origin request', async ({ request }) => {
   const response = await request.post('/api/auth/session', {
     headers: {
